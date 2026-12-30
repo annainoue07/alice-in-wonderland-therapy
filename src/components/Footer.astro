@@ -1,0 +1,263 @@
+---
+import { site } from '../config/site';
+import { localizePath, useTranslations, type Lang, type UIKey } from '../i18n/utils';
+import Fill from './Fill.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const brand = lang === 'zh' ? site.practiceNameZh : site.practiceName;
+
+const navItems: Array<{ key: UIKey; path: string; gated?: boolean }> = [
+  { key: 'nav.home', path: '/' },
+  { key: 'nav.about', path: '/about' },
+  { key: 'nav.services', path: '/services' },
+  { key: 'nav.contact', path: '/contact' },
+  { key: 'nav.blog', path: '/blog', gated: true },
+];
+const visibleNav = navItems.filter((item) => !item.gated || site.blogEnabled);
+
+/* The crisis notice is assembled from translated fragments so the sentence
+   reads naturally in both languages. */
+const crisisText = t('footer.crisisBody', {
+  emergency: site.crisis.emergency,
+  lifeline: site.crisis.lifeline,
+  textline: site.crisis.crisisTextLine,
+});
+---
+
+<footer class="footer">
+  <!-- Crisis information sits above everything else and is never collapsed. -->
+  <div class="crisis" role="note">
+    <div class="wrap crisis__inner">
+      <strong class="crisis__title">{t('footer.crisisHeading')}</strong>
+      <p class="crisis__body">
+        {crisisText}
+        <a href={site.crisis.lifelineUrl} rel="noopener noreferrer" target="_blank">
+          988lifeline.org
+          <Icon name="external" size={14} class="inline-icon" />
+          <span class="visually-hidden">{t('common.externalLink')}</span>
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <p class="footer__name">{brand}</p>
+      <!-- The footer carries the formal licence title, not the broader
+           "Therapist" used in branding. -->
+      <p class="footer__title">{site.credentialTitle} ({site.credentialAbbrev})</p>
+      <p class="footer__license">
+        {t('credentials.license')}:
+        <Fill value={site.credentials.licenseNumber} todoTitle={t('common.todoTitle')} />
+        · {site.credentials.licenseState}
+      </p>
+    </div>
+
+    <nav class="footer__col" aria-label={t('footer.navHeading')}>
+      <h2 class="footer__heading">{t('footer.navHeading')}</h2>
+      <ul>
+        {
+          visibleNav.map((item) => (
+            <li>
+              <a href={localizePath(lang, item.path)}>{t(item.key)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="footer__heading">{t('footer.contactHeading')}</h2>
+      <ul>
+        <li>
+          <Icon name="mail" size={16} class="inline-icon" />
+          <Fill value={site.contact.email} todoTitle={t('common.todoTitle')} />
+        </li>
+        <li>
+          <Icon name="phone" size={16} class="inline-icon" />
+          <a href={site.contact.phoneHref}>{site.contact.phone}</a>
+        </li>
+        <li>
+          <Icon name="pin" size={16} class="inline-icon" />
+          {site.contact.location}
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__heading">{t('footer.directoryHeading')}</h2>
+      <ul>
+        {
+          site.directories.map((dir) => (
+            <li>
+              <a href={dir.url} target="_blank" rel="noopener noreferrer">
+                {dir.label}
+                <Icon name="external" size={14} class="inline-icon" />
+                <span class="visually-hidden">{t('common.externalLink')}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <p>{t('footer.copyright', { year })}</p>
+    <p class="footer__disclaimer">{t('footer.disclaimer')}</p>
+    <a href={localizePath(lang, '/privacy')} class="footer__privacy">{t('footer.privacy')}</a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--c-sage-darker);
+    color: #e9ecE6;
+    margin-top: auto;
+  }
+
+  .footer a {
+    color: #e9ece6;
+    text-decoration: none;
+  }
+
+  .footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+
+  /* ── Crisis banner ─────────────────────────────────────────────────── */
+
+  .crisis {
+    background: var(--c-terracotta-deep);
+    color: #fff;
+  }
+
+  .crisis__inner {
+    padding-block: var(--s-4);
+  }
+
+  .crisis__title {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+    margin-bottom: var(--s-1);
+  }
+
+  .crisis__body {
+    font-size: var(--t-sm);
+    max-width: 75ch;
+    line-height: 1.65;
+  }
+
+  .crisis a {
+    color: #fff;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  /* ── Main columns ──────────────────────────────────────────────────── */
+
+  .footer__inner {
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: 1fr;
+    padding-block: var(--s-8) var(--s-6);
+  }
+
+  .footer__name {
+    font-family: var(--font-serif);
+    font-size: var(--t-xl);
+    color: #fff;
+    margin-top: var(--s-3);
+  }
+
+  .footer__title,
+  .footer__license {
+    font-size: var(--t-sm);
+    color: #c5cfc0;
+    margin-top: var(--s-2);
+  }
+
+  .brand__mark {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    background: var(--c-sage);
+    border-radius: 62% 38% 44% 56% / 52% 60% 40% 48%;
+  }
+
+  .footer__heading {
+    font-family: var(--font-sans);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #b9c6b3;
+    margin-bottom: var(--s-4);
+  }
+
+  .footer__col ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    font-size: var(--t-sm);
+  }
+
+  .footer__col li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-2);
+  }
+
+  .inline-icon {
+    display: inline-block;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+    margin-top: 0.2em;
+    opacity: 0.75;
+  }
+
+  /* ── Bottom bar ────────────────────────────────────────────────────── */
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2) var(--s-5);
+    padding-block: var(--s-5);
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+    font-size: var(--t-xs);
+    color: #b9c6b3;
+  }
+
+  .footer__disclaimer {
+    flex: 1 1 24ch;
+    min-width: 0;
+  }
+
+  .footer__privacy {
+    margin-inline-start: auto;
+  }
+
+  @media (min-width: 640px) {
+    .footer__inner {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .footer__inner {
+      grid-template-columns: 1.4fr 1fr 1.2fr 1fr;
+      gap: var(--s-7);
+    }
+  }
+</style>

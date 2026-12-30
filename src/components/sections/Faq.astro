@@ -1,0 +1,114 @@
+---
+import { useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/* Every answer is drawn from facts Alice supplied — first session, languages,
+   insurance routing, rates and pacing. Nothing here is invented. */
+const faqs: Array<{ q: UIKey; a: UIKey }> = [
+  { q: 'faq.first.q', a: 'faq.first.a' },
+  { q: 'faq.language.q', a: 'faq.language.a' },
+  { q: 'faq.insurance.q', a: 'faq.insurance.a' },
+  { q: 'faq.cost.q', a: 'faq.cost.a' },
+  { q: 'faq.couples.q', a: 'faq.couples.a' },
+  { q: 'faq.pace.q', a: 'faq.pace.a' },
+];
+---
+
+<section class="section section--paper" aria-labelledby="faq-heading">
+  <div class="wrap wrap-narrow">
+    <h2 id="faq-heading" class="section-head reveal">{t('servicesPage.faqHeading')}</h2>
+
+    <div class="faq reveal">
+      {
+        faqs.map((item) => (
+          <details class="faq__item">
+            <summary class="faq__q">
+              <span>{t(item.q)}</span>
+              <span class="faq__marker" aria-hidden="true" />
+            </summary>
+            <p class="faq__a">{t(item.a)}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-xl);
+    background: var(--c-cream);
+    overflow: hidden;
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .faq__item:last-child {
+    border-bottom: none;
+  }
+
+  .faq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+    color: var(--c-ink);
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__q:hover {
+    background: var(--c-beige);
+  }
+
+  /* Plus turning into a minus, drawn in CSS so there is no icon payload. */
+  .faq__marker {
+    position: relative;
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .faq__marker::before,
+  .faq__marker::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--c-sage-deep);
+    transition: transform 0.25s var(--ease);
+  }
+
+  .faq__marker::after {
+    transform: rotate(90deg);
+  }
+
+  .faq__item[open] .faq__marker::after {
+    transform: rotate(0deg);
+  }
+
+  .faq__a {
+    padding: 0 var(--s-5) var(--s-5);
+    font-size: var(--t-sm);
+  }
+</style>

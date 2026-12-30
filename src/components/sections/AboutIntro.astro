@@ -1,0 +1,137 @@
+---
+import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+import PortraitFrame from '../PortraitFrame.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/* The Chinese rendering of Alice's personal writing is a translation awaiting
+   her review, so the Chinese page says so plainly. */
+const translationNotice = lang === 'zh' ? t('about.translationNotice') : '';
+---
+
+<section class="intro">
+  <div class="wrap intro__inner">
+    <div class="intro__media reveal">
+      <PortraitFrame lang={lang} priority />
+    </div>
+
+    <div class="intro__text reveal">
+      <p class="eyebrow">{t('about.eyebrow')}</p>
+      <h1 class="intro__heading">{t('about.heading')}</h1>
+      <p class="lede intro__lede">{t('about.intro')}</p>
+      <p class="intro__body">{t('about.p1')}</p>
+
+      <blockquote class="pull">
+        <p>{t('about.quote')}</p>
+      </blockquote>
+
+      <p class="intro__body">{t('about.p2')}</p>
+
+      <div class="intro__actions">
+        <a href={localizePath(lang, '/contact')} class="btn btn--primary">
+          {t('nav.cta')}
+          <Icon name="arrow" size={18} />
+        </a>
+        <a href={localizePath(lang, '/services')} class="btn btn--secondary">
+          {t('services.cta')}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {
+    translationNotice && (
+      <div class="wrap">
+        <p class="notice todo" role="note">
+          {translationNotice}
+        </p>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .intro {
+    background: linear-gradient(170deg, var(--c-beige) 0%, var(--c-cream) 65%);
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 5rem) var(--s-section);
+  }
+
+  .intro__inner {
+    display: grid;
+    gap: clamp(2.5rem, 1rem + 5vw, 4rem);
+    align-items: start;
+  }
+
+  .intro__media {
+    justify-self: center;
+  }
+
+  .intro__heading {
+    font-size: var(--t-3xl);
+    margin-top: var(--s-2);
+  }
+
+  .intro__lede {
+    margin-top: var(--s-4);
+  }
+
+  .intro__body {
+    margin-top: var(--s-4);
+  }
+
+  /* ── Pull quote ────────────────────────────────────────────────────── */
+
+  .pull {
+    margin: var(--s-6) 0;
+    padding: var(--s-5) var(--s-6);
+    background: var(--c-paper);
+    border-inline-start: 3px solid var(--c-sage);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pull p {
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+    line-height: 1.55;
+    color: var(--c-ink);
+  }
+
+  :lang(zh) .pull p {
+    line-height: 1.8;
+  }
+
+  .intro__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  .notice {
+    display: block;
+    margin-top: var(--s-6);
+    padding: var(--s-3) var(--s-4);
+    font-family: var(--font-sans);
+    font-size: var(--t-sm);
+  }
+
+  @media (min-width: 900px) {
+    .intro__inner {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: var(--s-7);
+    }
+
+    .intro__media {
+      justify-self: start;
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

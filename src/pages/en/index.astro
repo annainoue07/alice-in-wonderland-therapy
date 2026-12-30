@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import ServicesOverview from '../../components/sections/ServicesOverview.astro';
+import InsurancePayment from '../../components/sections/InsurancePayment.astro';
+import Credentials from '../../components/sections/Credentials.astro';
+import ClosingCTA from '../../components/sections/ClosingCTA.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'en' as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('meta.home.title')} description={t('meta.home.description')}>
+  <Hero lang={lang} />
+  <ServicesOverview lang={lang} />
+  <InsurancePayment lang={lang} />
+  <Credentials lang={lang} />
+  <ClosingCTA lang={lang} />
+</BaseLayout>

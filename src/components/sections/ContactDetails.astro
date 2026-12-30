@@ -1,0 +1,157 @@
+---
+import { site, isTodo } from '../../config/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import Fill from '../Fill.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const emailReady = !isTodo(site.contact.email);
+---
+
+<section class="section" aria-labelledby="details-heading">
+  <div class="wrap details">
+    <div class="details__main reveal">
+      <h2 id="details-heading">{t('contactPage.detailsHeading')}</h2>
+
+      <dl class="rows">
+        <div class="rows__row">
+          <dt><Icon name="mail" size={18} /> {t('contactPage.emailLabel')}</dt>
+          <dd>
+            {
+              emailReady ? (
+                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+              ) : (
+                <Fill value={site.contact.email} todoTitle={t('common.todoTitle')} />
+              )
+            }
+          </dd>
+        </div>
+
+        <div class="rows__row">
+          <dt><Icon name="phone" size={18} /> {t('contactPage.phoneLabel')}</dt>
+          <dd><a href={site.contact.phoneHref}>{site.contact.phone}</a></dd>
+        </div>
+
+        <div class="rows__row">
+          <dt><Icon name="pin" size={18} /> {t('contactPage.locationLabel')}</dt>
+          <dd>{site.contact.location}</dd>
+        </div>
+
+        <div class="rows__row">
+          <dt><Icon name="check" size={18} /> {t('contactPage.statesLabel')}</dt>
+          <dd>{site.contact.statesServed}</dd>
+        </div>
+
+        <div class="rows__row">
+          <dt><Icon name="conversation" size={18} /> {t('contactPage.formatLabel')}</dt>
+          <dd><Fill value={site.contact.sessionFormat} todoTitle={t('common.todoTitle')} /></dd>
+        </div>
+
+        <div class="rows__row">
+          <dt><Icon name="globe" size={18} /> {t('contactPage.consultHeading')}</dt>
+          <dd>
+            <Fill value={site.contact.consultationNote} todoTitle={t('common.todoTitle')} />
+          </dd>
+        </div>
+      </dl>
+    </div>
+
+    <aside class="details__side">
+      <div class="panel reveal">
+        <h3>{t('contactPage.generalHeading')}</h3>
+        <p>{t('contactPage.generalBody')}</p>
+      </div>
+
+      <!-- Stated plainly: this site is not a channel for clinical detail. -->
+      <div class="panel panel--note reveal" role="note">
+        <h3>{t('contactPage.privacyHeading')}</h3>
+        <p>{t('contactPage.privacyBody')}</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .details {
+    display: grid;
+    gap: var(--s-6);
+    align-items: start;
+  }
+
+  .rows {
+    margin-top: var(--s-5);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-xl);
+    background: var(--c-paper);
+    overflow: hidden;
+  }
+
+  .rows__row {
+    display: grid;
+    gap: var(--s-1);
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .rows__row:last-child {
+    border-bottom: none;
+  }
+
+  .rows dt {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-sage-deep);
+  }
+
+  :lang(zh) .rows dt {
+    letter-spacing: 0.05em;
+  }
+
+  .rows dd {
+    margin: 0;
+    font-size: var(--t-base);
+    color: var(--c-ink);
+  }
+
+  .details__side {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .panel {
+    padding: var(--s-5);
+    background: var(--c-beige);
+    border-radius: var(--r-xl);
+  }
+
+  .panel--note {
+    background: var(--c-sage-soft);
+  }
+
+  .panel h3 {
+    font-size: var(--t-lg);
+    margin-bottom: var(--s-2);
+  }
+
+  .panel p {
+    font-size: var(--t-sm);
+  }
+
+  @media (min-width: 900px) {
+    .details {
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: var(--s-7);
+    }
+  }
+</style>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import InsurancePayment from '../../components/sections/InsurancePayment.astro';
+import ContactDetails from '../../components/sections/ContactDetails.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'zh' as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('meta.contact.title')}
+  description={t('meta.contact.description')}
+>
+  <PageHeader
+    eyebrow={t('contactPage.eyebrow')}
+    heading={t('contactPage.heading')}
+    lede={t('contactPage.lede')}
+  />
+  <!-- Booking routing comes first: it is what most visitors arrive for. -->
+  <InsurancePayment lang={lang} background="cream" showHeading={false} />
+  <ContactDetails lang={lang} />
+</BaseLayout>

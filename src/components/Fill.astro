@@ -1,0 +1,28 @@
+---
+/**
+ * Renders a value from site.ts, visibly highlighting it while it is still an
+ * unverified "[TODO: ...]" placeholder. The highlight disappears on its own
+ * once the placeholder is replaced with real text — no component change needed.
+ */
+import { isTodo } from '../config/site';
+
+interface Props {
+  value: string;
+  /** Tooltip shown on placeholders. */
+  todoTitle?: string;
+  class?: string;
+}
+
+const { value, todoTitle, class: className } = Astro.props;
+const todo = isTodo(value);
+---
+
+{
+  todo ? (
+    <mark class:list={['todo', className]} title={todoTitle}>
+      {value}
+    </mark>
+  ) : (
+    <span class={className}>{value}</span>
+  )
+}

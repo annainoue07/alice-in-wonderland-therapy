@@ -1,0 +1,76 @@
+---
+/** The remaining About narrative, as a stack of titled blocks. */
+import { useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const blocks: Array<{ icon: 'growth' | 'conversation' | 'check' | 'couples' | 'globe'; headingKey: UIKey; bodyKey: UIKey }> = [
+  { icon: 'growth', headingKey: 'about.approachHeading', bodyKey: 'about.approachBody' },
+  { icon: 'conversation', headingKey: 'about.firstSessionHeading', bodyKey: 'about.firstSessionBody' },
+  { icon: 'check', headingKey: 'about.strengthsHeading', bodyKey: 'about.strengthsBody' },
+  { icon: 'couples', headingKey: 'about.idealHeading', bodyKey: 'about.idealBody' },
+  { icon: 'globe', headingKey: 'about.languagesHeading', bodyKey: 'about.languagesBody' },
+];
+---
+
+<section class="section section--paper">
+  <div class="wrap">
+    <ul class="story">
+      {
+        blocks.map((block, index) => (
+          <li class="story__item reveal" style={`transition-delay:${Math.min(index, 4) * 60}ms`}>
+            <span class="story__icon">
+              <Icon name={block.icon} size={24} />
+            </span>
+            <div>
+              <h2 class="story__heading">{t(block.headingKey)}</h2>
+              <p class="story__body">{t(block.bodyKey)}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .story {
+    display: grid;
+    gap: var(--s-6);
+    max-width: 68ch;
+    margin-inline: auto;
+  }
+
+  .story__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-4);
+  }
+
+  .story__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--c-sage-soft);
+    color: var(--c-sage-deep);
+    border-radius: 56% 44% 48% 52% / 46% 52% 48% 54%;
+  }
+
+  .story__heading {
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-2);
+  }
+
+  .story__body {
+    font-size: var(--t-base);
+  }
+</style>

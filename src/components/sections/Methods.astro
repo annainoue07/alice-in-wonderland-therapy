@@ -1,0 +1,104 @@
+---
+import { site } from '../../config/site';
+import { useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="section" aria-labelledby="methods-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="methods-heading">{t('servicesPage.methodsHeading')}</h2>
+      <p class="lede">{t('servicesPage.methodsLede')}</p>
+    </div>
+
+    <ul class="methods">
+      {
+        site.methods.map((method, index) => (
+          <li class="method reveal" style={`transition-delay:${Math.min(index, 5) * 55}ms`}>
+            <h3 class="method__name">
+              {t(`method.${method.id}.name` as UIKey)}
+              {/* Flagged where two source documents disagreed on her methods. */}
+              {method.confirm && (
+                <span class="method__flag" title={t('common.confirmTitle')}>
+                  {t('common.confirm')}
+                </span>
+              )}
+            </h3>
+            <p class="method__desc">{t(`method.${method.id}.desc` as UIKey)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .methods {
+    display: grid;
+    gap: 0;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-xl);
+    background: var(--c-paper);
+    overflow: hidden;
+  }
+
+  .method {
+    padding: var(--s-5);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .method:last-child {
+    border-bottom: none;
+  }
+
+  .method__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: var(--t-lg);
+    margin-bottom: var(--s-2);
+  }
+
+  .method__flag {
+    background: var(--c-todo-bg);
+    color: var(--c-todo-ink);
+    border: 1px solid var(--c-todo-border);
+    border-radius: var(--r-pill);
+    padding: 0.1rem 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .method__desc {
+    font-size: var(--t-sm);
+    max-width: 68ch;
+  }
+
+  @media (min-width: 760px) {
+    .methods {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .method {
+      border-inline-end: 1px solid var(--c-border);
+    }
+
+    .method:nth-child(2n) {
+      border-inline-end: none;
+    }
+
+    .method:nth-last-child(-n + 2):nth-child(2n + 1),
+    .method:last-child {
+      border-bottom: none;
+    }
+  }
+</style>

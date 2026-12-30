@@ -1,0 +1,350 @@
+---
+import { site } from '../config/site';
+import { localizePath, useTranslations, type Lang, type UIKey } from '../i18n/utils';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/**
+ * Blog is defined here but filtered out until site.blogEnabled is true, so the
+ * nav structure is ready without showing an empty page.
+ */
+const navItems: Array<{ key: UIKey; path: string; gated?: boolean }> = [
+  { key: 'nav.home', path: '/' },
+  { key: 'nav.about', path: '/about' },
+  { key: 'nav.services', path: '/services' },
+  { key: 'nav.contact', path: '/contact' },
+  { key: 'nav.blog', path: '/blog', gated: true },
+];
+
+const visibleNav = navItems.filter((item) => !item.gated || site.blogEnabled);
+const current = Astro.url.pathname.replace(/\/+$/, '');
+const isCurrent = (path: string) => current === localizePath(lang, path).replace(/\/+$/, '');
+const brand = lang === 'zh' ? site.practiceNameZh : site.practiceName;
+---
+
+<header class="header" data-header>
+  <div class="wrap header__inner">
+    <a href={localizePath(lang, '/')} class="brand">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">{brand}</span>
+    </a>
+
+    <nav class="nav" aria-label={t('nav.menu')}>
+      <ul class="nav__list">
+        {
+          visibleNav.map((item) => (
+            <li>
+              <a
+                href={localizePath(lang, item.path)}
+                class:list={['nav__link', { 'is-current': isCurrent(item.path) }]}
+                aria-current={isCurrent(item.path) ? 'page' : undefined}
+              >
+                {t(item.key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <LanguageSwitcher lang={lang} class="header__lang" />
+      <a href={localizePath(lang, '/contact')} class="btn btn--primary header__cta">
+        {t('nav.cta')}
+      </a>
+      <button
+        type="button"
+        class="burger"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span class="visually-hidden" data-menu-label data-close={t('nav.close')}>
+          {t('nav.menu')}
+        </span>
+        <Icon name="menu" class="burger__open" />
+        <Icon name="close" class="burger__close" />
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile" id="mobile-nav" data-mobile-nav hidden>
+    <div class="wrap mobile__inner">
+      <ul class="mobile__list">
+        {
+          visibleNav.map((item) => (
+            <li>
+              <a
+                href={localizePath(lang, item.path)}
+                class:list={['mobile__link', { 'is-current': isCurrent(item.path) }]}
+                aria-current={isCurrent(item.path) ? 'page' : undefined}
+              >
+                {t(item.key)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LanguageSwitcher lang={lang} />
+      <a href={localizePath(lang, '/contact')} class="btn btn--primary btn--block">
+        {t('nav.cta')}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--c-cream) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition:
+      border-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+
+  .header.is-stuck {
+    border-bottom-color: var(--c-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: 4.75rem;
+  }
+
+  /* ── Brand ─────────────────────────────────────────────────────────── */
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    text-decoration: none;
+    color: var(--c-ink);
+    flex-shrink: 0;
+  }
+
+  .brand__mark {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--c-sage);
+    /* Organic blob rather than a hard circle. */
+    border-radius: 62% 38% 44% 56% / 52% 60% 40% 48%;
+    transition: border-radius 0.6s var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    border-radius: 42% 58% 60% 40% / 44% 48% 52% 56%;
+  }
+
+  .brand__name {
+    font-family: var(--font-serif);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  /* ── Desktop nav ───────────────────────────────────────────────────── */
+
+  .nav {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    margin: 0;
+  }
+
+  .nav__link {
+    position: relative;
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--c-ink-soft);
+    text-decoration: none;
+    padding-block: 0.4rem;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c-sage-deep);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s var(--ease);
+  }
+
+  .nav__link:hover,
+  .nav__link.is-current {
+    color: var(--c-sage-deep);
+  }
+
+  .nav__link:hover::after,
+  .nav__link.is-current::after {
+    transform: scaleX(1);
+  }
+
+  /* ── Actions ───────────────────────────────────────────────────────── */
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .header__lang,
+  .header__cta {
+    display: none;
+  }
+
+  .burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--c-paper);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+    color: var(--c-ink);
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease);
+  }
+
+  .burger:hover {
+    background: var(--c-beige);
+  }
+
+  .burger__close {
+    display: none;
+  }
+
+  .burger[aria-expanded='true'] .burger__open {
+    display: none;
+  }
+
+  .burger[aria-expanded='true'] .burger__close {
+    display: block;
+  }
+
+  /* ── Mobile panel ──────────────────────────────────────────────────── */
+
+  .mobile {
+    border-top: 1px solid var(--c-border);
+    background: var(--c-cream);
+    animation: slide-down 0.26s var(--ease);
+  }
+
+  @keyframes slide-down {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .mobile__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+    padding-block: var(--s-5) var(--s-6);
+  }
+
+  .mobile__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    width: 100%;
+    margin: 0;
+  }
+
+  .mobile__link {
+    display: block;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-md);
+    font-size: var(--t-lg);
+    font-weight: 600;
+    color: var(--c-ink);
+    text-decoration: none;
+  }
+
+  .mobile__link:hover,
+  .mobile__link.is-current {
+    background: var(--c-beige);
+    color: var(--c-sage-deep);
+  }
+
+  @media (min-width: 900px) {
+    .nav,
+    .header__lang,
+    .header__cta {
+      display: flex;
+    }
+
+    .burger,
+    .mobile {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  const label = document.querySelector<HTMLElement>('[data-menu-label]');
+
+  const labels = {
+    open: label?.textContent?.trim() ?? 'Menu',
+    close: label?.dataset.close ?? 'Close',
+  };
+
+  function setOpen(open: boolean) {
+    if (!toggle || !panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    if (label) label.textContent = open ? labels.close : labels.open;
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+  });
+
+  // Close on Escape, and whenever the viewport grows past the mobile breakpoint.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+
+  const desktop = window.matchMedia('(min-width: 900px)');
+  desktop.addEventListener('change', (event) => {
+    if (event.matches) setOpen(false);
+  });
+
+  // Subtle shadow once the page scrolls away from the top.
+  const onScroll = () => header?.classList.toggle('is-stuck', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

@@ -1,0 +1,87 @@
+---
+import { site } from '../../config/site';
+import { useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="section section--beige" aria-labelledby="specialties-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2 id="specialties-heading">{t('servicesPage.specialtiesHeading')}</h2>
+      <p class="lede">{t('servicesPage.specialtiesLede')}</p>
+    </div>
+
+    <ul class="grid grid--3">
+      {
+        site.specialties.map((specialty, index) => (
+          <li class="card spec reveal" style={`transition-delay:${Math.min(index, 6) * 55}ms`}>
+            {specialty.top && (
+              <span class="spec__top">{t('servicesPage.topSpecialty')}</span>
+            )}
+            <span class="spec__icon">
+              <Icon name={specialty.icon} size={24} />
+            </span>
+            <h3 class="spec__name">{t(`specialty.${specialty.id}.name` as UIKey)}</h3>
+            <p class="spec__desc">{t(`specialty.${specialty.id}.desc` as UIKey)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .spec {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-5);
+  }
+
+  .spec__top {
+    position: absolute;
+    top: var(--s-3);
+    inset-inline-end: var(--s-3);
+    background: var(--c-sage-soft);
+    color: var(--c-sage-deep);
+    border-radius: var(--r-pill);
+    padding: 0.15rem 0.6rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  :lang(zh) .spec__top {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .spec__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--c-sage-soft);
+    color: var(--c-sage-deep);
+    border-radius: 54% 46% 42% 58% / 48% 54% 46% 52%;
+  }
+
+  .spec__name {
+    font-size: var(--t-lg);
+    padding-inline-end: 5.5rem;
+  }
+
+  .spec__desc {
+    font-size: var(--t-sm);
+  }
+</style>

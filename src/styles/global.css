@@ -1,0 +1,447 @@
+/* ──────────────────────────────────────────────────────────────────────────
+   DESIGN TOKENS
+   Warm, natural palette: cream, beige, muted sage, soft earth.
+   Every colour pairing used for text meets WCAG AA (4.5:1) on its background.
+   ────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Surfaces */
+  --c-cream: #fdfaf4;
+  --c-paper: #ffffff;
+  --c-beige: #f4ece0;
+  --c-beige-deep: #e8dcc9;
+  --c-sage-soft: #dde5d6;
+
+  /* Greens */
+  --c-sage: #8fa383; /* decorative only — not for body text */
+  --c-sage-deep: #47603e; /* 6.8:1 on cream — safe for text */
+  --c-sage-darker: #37492f;
+
+  /* Earth accent */
+  --c-terracotta: #b2693f; /* decorative / large text only */
+  --c-terracotta-deep: #8f5230; /* 6.1:1 with white — safe for buttons */
+
+  /* Text */
+  --c-ink: #2c332a; /* headings */
+  --c-ink-soft: #5a5750; /* body — 6.9:1 on cream */
+  --c-border: #e6dccc;
+
+  /* Feedback (placeholder highlighting) */
+  --c-todo-bg: #fdf3d8;
+  --c-todo-border: #d9b85f;
+  --c-todo-ink: #6b5212;
+
+  /* Type. CJK falls back to high-quality system faces so Chinese pages
+     stay fast — no multi-megabyte webfont download. */
+  --font-serif: 'Lora Variable', 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC',
+    'STSong', serif;
+  --font-sans: 'Nunito Sans Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif;
+
+  /* Fluid type scale */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --t-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --t-xl: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --t-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --t-3xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --t-4xl: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem);
+
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-section: clamp(3.5rem, 2rem + 7vw, 7rem);
+
+  /* Shape */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(60 50 35 / 0.04), 0 2px 8px rgb(60 50 35 / 0.04);
+  --shadow-md: 0 2px 4px rgb(60 50 35 / 0.04), 0 10px 28px rgb(60 50 35 / 0.07);
+  --shadow-lg: 0 4px 10px rgb(60 50 35 / 0.05), 0 20px 50px rgb(60 50 35 / 0.09);
+
+  --wrap: 1140px;
+  --wrap-narrow: 760px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--c-cream);
+  color: var(--c-ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--t-base);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--c-ink);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--t-4xl);
+}
+h2 {
+  font-size: var(--t-3xl);
+}
+h3 {
+  font-size: var(--t-xl);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--c-sage-deep);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--c-sage-darker);
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Chinese reads better with slightly looser lines and no negative tracking. */
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh) h4 {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+:lang(zh) body,
+:lang(zh) p,
+:lang(zh) li {
+  line-height: 1.85;
+}
+
+/* ── Focus ───────────────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 3px solid var(--c-sage-deep);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-4);
+  top: var(--s-4);
+  z-index: 200;
+  padding: var(--s-3) var(--s-5);
+  background: var(--c-sage-deep);
+  color: var(--c-cream);
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  color: var(--c-cream);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Layout primitives ───────────────────────────────────────────────────── */
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+.wrap-narrow {
+  max-width: var(--wrap-narrow);
+}
+
+.section {
+  padding-block: var(--s-section);
+}
+
+.section--beige {
+  background: var(--c-beige);
+}
+
+.section--paper {
+  background: var(--c-paper);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-sage-deep);
+  margin-bottom: var(--s-3);
+}
+
+:lang(zh) .eyebrow {
+  letter-spacing: 0.08em;
+}
+
+.lede {
+  font-size: var(--t-lg);
+  max-width: 58ch;
+}
+
+.section-head {
+  max-width: 60ch;
+  margin-bottom: var(--s-7);
+}
+
+.section-head > * + * {
+  margin-top: var(--s-4);
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: 0.8em 1.75em;
+  border-radius: var(--r-pill);
+  border: 1.5px solid transparent;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn--primary {
+  background: var(--c-sage-deep);
+  color: var(--c-cream);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background: var(--c-sage-darker);
+  color: var(--c-cream);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--secondary {
+  background: transparent;
+  border-color: var(--c-sage-deep);
+  color: var(--c-sage-deep);
+}
+
+.btn--secondary:hover {
+  background: var(--c-sage-soft);
+  color: var(--c-sage-darker);
+}
+
+.btn--earth {
+  background: var(--c-terracotta-deep);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--earth:hover {
+  background: #7b4527;
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+
+.card {
+  position: relative;
+  background: var(--c-paper);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-lg);
+  padding: var(--s-5);
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--c-sage-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.grid--3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+.grid--2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+}
+
+/* ── Placeholder + draft markers ─────────────────────────────────────────── */
+
+.todo {
+  background: var(--c-todo-bg);
+  color: var(--c-todo-ink);
+  border: 1px dashed var(--c-todo-border);
+  border-radius: var(--r-sm);
+  padding: 0.1em 0.45em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86em;
+  font-style: normal;
+}
+
+.draft-chip {
+  position: absolute;
+  top: var(--s-3);
+  inset-inline-end: var(--s-3);
+  background: var(--c-todo-bg);
+  color: var(--c-todo-ink);
+  border: 1px solid var(--c-todo-border);
+  border-radius: var(--r-pill);
+  padding: 0.1rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* ── Scroll-reveal animation ─────────────────────────────────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s var(--ease),
+    transform 0.7s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Honour the OS setting: no motion, and nothing hidden if JS never runs. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn:hover,
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* Safety net: if JS is disabled, reveal everything after first paint. */
+.no-js .reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

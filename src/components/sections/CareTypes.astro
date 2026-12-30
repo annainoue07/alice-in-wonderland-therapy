@@ -1,0 +1,122 @@
+---
+import { site } from '../../config/site';
+import { useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+import Fill from '../Fill.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const careIcons = { individual: 'conversation', couples: 'couples' } as const;
+---
+
+<section class="section" aria-labelledby="caretypes-heading">
+  <div class="wrap">
+    <h2 id="caretypes-heading" class="section-head reveal">
+      {t('servicesPage.careTypesHeading')}
+    </h2>
+
+    <ul class="grid grid--2">
+      {
+        site.careTypes.map((type, index) => (
+          <li class="card care reveal" style={`transition-delay:${index * 80}ms`}>
+            <span class="care__icon">
+              <Icon name={careIcons[type]} size={28} />
+            </span>
+            <h3 class="care__name">{t(`careType.${type}.name` as UIKey)}</h3>
+            <p class="care__desc">{t(`careType.${type}.desc` as UIKey)}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Two facts clients check early: who she sees, and how sessions happen. -->
+    <dl class="facts reveal">
+      <div class="facts__item">
+        <dt>{t('servicesPage.agesHeading')}</dt>
+        <dd>{t('servicesPage.agesBody')}</dd>
+      </div>
+      <div class="facts__item">
+        <dt>{t('servicesPage.formatHeading')}</dt>
+        <dd>
+          <Fill value={site.contact.sessionFormat} todoTitle={t('common.todoTitle')} />
+        </dd>
+      </div>
+      <div class="facts__item">
+        <dt>{t('credentials.languages')}</dt>
+        <dd>{site.credentials.languages.join(' · ')}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<style>
+  .care {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-6) var(--s-5);
+  }
+
+  .care__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: var(--c-sage-soft);
+    color: var(--c-sage-deep);
+    border-radius: 54% 46% 42% 58% / 48% 54% 46% 52%;
+    transition: border-radius 0.5s var(--ease);
+  }
+
+  .card:hover .care__icon {
+    border-radius: 44% 56% 58% 42% / 56% 44% 56% 44%;
+  }
+
+  .care__name {
+    font-size: var(--t-xl);
+  }
+
+  .care__desc {
+    font-size: var(--t-sm);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-5);
+    padding: var(--s-5);
+    background: var(--c-beige);
+    border-radius: var(--r-xl);
+  }
+
+  .facts__item dt {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-sage-deep);
+    margin-bottom: var(--s-1);
+  }
+
+  :lang(zh) .facts__item dt {
+    letter-spacing: 0.05em;
+  }
+
+  .facts__item dd {
+    margin: 0;
+    font-size: var(--t-sm);
+    color: var(--c-ink);
+  }
+
+  @media (min-width: 720px) {
+    .facts {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-5);
+    }
+  }
+</style>

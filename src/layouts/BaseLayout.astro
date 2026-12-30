@@ -1,0 +1,127 @@
+---
+import '@fontsource-variable/lora';
+import '@fontsource-variable/nunito-sans';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { alternateLinks, useTranslations, type Lang } from '../i18n/utils';
+import { htmlLang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Set on pages that should not be indexed. */
+  noindex?: boolean;
+}
+
+const { lang, title, description, noindex = false } = Astro.props;
+const t = useTranslations(lang);
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const alternates = alternateLinks(Astro.url);
+
+/* Schema.org markup helps search engines show the practice correctly.
+ * Unverified placeholder fields are omitted rather than published. */
+const clean = (value: string) => (value.includes('[TODO') ? undefined : value);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Psychologist',
+  name: lang === 'zh' ? site.practiceNameZh : site.practiceName,
+  description,
+  url: canonical.href,
+  email: clean(site.contact.email),
+  telephone: clean(site.contact.phone),
+  knowsLanguage: ['en-US', 'zh-Hans'],
+  sameAs: site.directories.map((d) => d.url),
+};
+---
+
+<!doctype html>
+<html lang={htmlLang[lang]} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    {
+      alternates.map((alt) => (
+        <link rel="alternate" hreflang={htmlLang[alt.lang]} href={new URL(alt.href, Astro.site ?? Astro.url.origin).href} />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL('/en/', Astro.site ?? Astro.url.origin).href}
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#fdfaf4" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Swap the no-js class before first paint so reveal animations can run. -->
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+  </head>
+
+  <body>
+    <a href="#main" class="skip-link">{t('nav.skip')}</a>
+    <Header lang={lang} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      // Reveal sections as they scroll into view. Elements are already visible
+      // under prefers-reduced-motion (handled in CSS), so this is purely additive.
+      const targets = document.querySelectorAll('.reveal');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduced || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+    </script>
+
+    <style is:global>
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+      }
+
+      main {
+        flex: 1;
+      }
+    </style>
+  </body>
+</html>

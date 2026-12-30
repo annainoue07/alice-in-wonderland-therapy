@@ -1,0 +1,38 @@
+---
+/** Shared page masthead for interior pages. */
+interface Props {
+  eyebrow: string;
+  heading: string;
+  lede?: string;
+}
+
+const { eyebrow, heading, lede } = Astro.props;
+---
+
+<section class="masthead">
+  <div class="wrap masthead__inner reveal">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 class="masthead__heading">{heading}</h1>
+    {lede && <p class="lede masthead__lede">{lede}</p>}
+  </div>
+</section>
+
+<style>
+  .masthead {
+    background: linear-gradient(170deg, var(--c-beige) 0%, var(--c-cream) 70%);
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 5rem) clamp(2.5rem, 1.5rem + 4vw, 4rem);
+  }
+
+  .masthead__inner {
+    max-width: 62ch;
+  }
+
+  .masthead__heading {
+    font-size: var(--t-3xl);
+    margin-top: var(--s-2);
+  }
+
+  .masthead__lede {
+    margin-top: var(--s-4);
+  }
+</style>

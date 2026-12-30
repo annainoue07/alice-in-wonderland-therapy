@@ -1,0 +1,128 @@
+---
+/**
+ * Organic-framed portrait, shared by the Home hero and the About page.
+ * Drop a file named portrait.jpg (or .jpeg/.png/.webp/.avif) into src/assets/
+ * and it replaces the placeholder automatically — no code change needed.
+ */
+import { Image } from 'astro:assets';
+import { useTranslations, type Lang } from '../i18n/utils';
+import Fill from './Fill.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  /** Load eagerly in the hero (it is the largest element above the fold). */
+  priority?: boolean;
+  class?: string;
+}
+
+const { lang, priority = false, class: className } = Astro.props;
+const t = useTranslations(lang);
+
+const portraitFiles = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/portrait.{jpg,jpeg,png,webp,avif}',
+  { eager: true }
+);
+const portrait = Object.values(portraitFiles)[0]?.default;
+---
+
+<div class:list={['frame', className]}>
+  {
+    portrait ? (
+      <Image
+        src={portrait}
+        alt={t('hero.portraitAlt')}
+        class="portrait"
+        widths={[400, 600, 900]}
+        sizes="(min-width: 880px) 25rem, 100vw"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+      />
+    ) : (
+      <div class="portrait portrait--empty">
+        <Icon name="conversation" size={40} class="portrait__icon" />
+        <p class="portrait__label">{t('hero.portraitPlaceholder')}</p>
+        <p class="portrait__todo">
+          <Fill value={t('hero.portraitHint')} todoTitle={t('common.todoTitle')} />
+        </p>
+      </div>
+    )
+  }
+  <span class="portrait__ring" aria-hidden="true"></span>
+</div>
+
+<style>
+  .frame {
+    position: relative;
+    width: min(100%, 25rem);
+  }
+
+  .portrait {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    /* Organic frame rather than a sharp rectangle. */
+    border-radius: 58% 42% 48% 52% / 44% 46% 54% 56%;
+    box-shadow: var(--shadow-lg);
+    animation: morph 20s ease-in-out infinite;
+  }
+
+  .portrait--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    padding: var(--s-6);
+    text-align: center;
+    background: var(--c-sage-soft);
+    color: var(--c-sage-deep);
+    border: 2px dashed color-mix(in srgb, var(--c-sage-deep) 35%, transparent);
+  }
+
+  .portrait__icon {
+    opacity: 0.6;
+  }
+
+  .portrait__label {
+    font-family: var(--font-serif);
+    font-size: var(--t-lg);
+  }
+
+  .portrait__todo {
+    font-size: var(--t-xs);
+    max-width: 22ch;
+  }
+
+  /* Offset outline echoing the organic shape. */
+  .portrait__ring {
+    position: absolute;
+    inset: -0.9rem -0.9rem 0.9rem 0.9rem;
+    border: 1.5px solid var(--c-sage);
+    border-radius: 58% 42% 48% 52% / 44% 46% 54% 56%;
+    opacity: 0.5;
+    animation: morph 20s ease-in-out infinite;
+  }
+
+  @keyframes morph {
+    0%,
+    100% {
+      border-radius: 58% 42% 48% 52% / 44% 46% 54% 56%;
+    }
+    33% {
+      border-radius: 46% 54% 62% 38% / 56% 44% 56% 44%;
+    }
+    66% {
+      border-radius: 52% 48% 40% 60% / 48% 58% 42% 52%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portrait,
+    .portrait__ring {
+      animation: none;
+    }
+  }
+</style>

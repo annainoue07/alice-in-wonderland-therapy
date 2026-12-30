@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutIntro from '../../components/sections/AboutIntro.astro';
+import AboutStory from '../../components/sections/AboutStory.astro';
+import Credentials from '../../components/sections/Credentials.astro';
+import ClosingCTA from '../../components/sections/ClosingCTA.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'zh' as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('meta.about.title')} description={t('meta.about.description')}>
+  <AboutIntro lang={lang} />
+  <AboutStory lang={lang} />
+  <Credentials lang={lang} />
+  <ClosingCTA lang={lang} />
+</BaseLayout>

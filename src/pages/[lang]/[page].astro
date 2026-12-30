@@ -1,0 +1,82 @@
+---
+/**
+ * Placeholder for the privacy policy, in both languages, until the real text is
+ * written. It is noindex, so nothing provisional reaches search results.
+ * Replace it with src/pages/en/privacy.astro and src/pages/zh/privacy.astro.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { languages, localizePath, useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+
+// Astro hoists getStaticPaths into its own scope, so the page list has to be
+// declared inside it rather than at module level.
+export function getStaticPaths() {
+  const stubPages: Array<{ slug: string; titleKey: UIKey }> = [
+    { slug: 'privacy', titleKey: 'footer.privacy' },
+  ];
+
+  return (Object.keys(languages) as Lang[]).flatMap((lang) =>
+    stubPages.map((page) => ({
+      params: { lang, page: page.slug },
+      props: { lang, titleKey: page.titleKey },
+    }))
+  );
+}
+
+interface Props {
+  lang: Lang;
+  titleKey: UIKey;
+}
+
+const { lang, titleKey } = Astro.props;
+const t = useTranslations(lang);
+const pageTitle = t(titleKey);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${pageTitle} | Alice Zhang Therapy`}
+  description={t('stub.body')}
+  noindex
+>
+  <section class="stub">
+    <div class="wrap wrap-narrow stub__inner">
+      <p class="eyebrow">{pageTitle}</p>
+      <h1 class="stub__heading">{t('stub.heading')}</h1>
+      <p class="lede stub__body">{t('stub.body')}</p>
+      <a href={localizePath(lang, '/')} class="btn btn--secondary stub__back">
+        <Icon name="arrow" size={18} class="stub__arrow" />
+        {t('stub.back')}
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stub {
+    padding-block: clamp(4rem, 3rem + 8vw, 9rem);
+    background: linear-gradient(170deg, var(--c-beige) 0%, var(--c-cream) 70%);
+  }
+
+  .stub__inner {
+    text-align: center;
+  }
+
+  .stub__heading {
+    font-size: var(--t-3xl);
+    margin-top: var(--s-2);
+  }
+
+  .stub__body {
+    margin-top: var(--s-4);
+    margin-inline: auto;
+  }
+
+  .stub__back {
+    margin-top: var(--s-6);
+  }
+
+  .stub__arrow {
+    transform: rotate(180deg);
+  }
+</style>

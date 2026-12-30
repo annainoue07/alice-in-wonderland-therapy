@@ -1,0 +1,144 @@
+---
+import { site } from '../../config/site';
+import { localizePath, useTranslations, type Lang, type UIKey } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const careIcons = { individual: 'conversation', couples: 'couples' } as const;
+---
+
+<section class="section" aria-labelledby="services-heading">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">{t('services.eyebrow')}</p>
+      <h2 id="services-heading">{t('services.heading')}</h2>
+      <p class="lede">{t('services.lede')}</p>
+    </div>
+
+    <!-- Care types: the two ways of working. -->
+    <ul class="grid grid--2">
+      {
+        site.careTypes.map((type, index) => (
+          <li class="card care reveal" style={`transition-delay:${index * 80}ms`}>
+            <span class="care__icon">
+              <Icon name={careIcons[type]} size={28} />
+            </span>
+            <h3 class="care__name">{t(`careType.${type}.name` as UIKey)}</h3>
+            <p class="care__desc">{t(`careType.${type}.desc` as UIKey)}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <!-- Specialties as a compact chip row, so the card grid stays uncluttered. -->
+    <div class="focus reveal">
+      <p class="focus__label">{t('services.focusLabel')}</p>
+      <ul class="focus__list">
+        {
+          site.specialties.map((specialty) => (
+            <li class="focus__chip">
+              <Icon name={specialty.icon} size={16} />
+              {t(`specialty.${specialty.id}.name` as UIKey)}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="services__cta reveal">
+      <a href={localizePath(lang, '/services')} class="btn btn--secondary">
+        {t('services.cta')}
+        <Icon name="arrow" size={18} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .care {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-6) var(--s-5);
+  }
+
+  .care__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    background: var(--c-sage-soft);
+    color: var(--c-sage-deep);
+    border-radius: 54% 46% 42% 58% / 48% 54% 46% 52%;
+    transition: border-radius 0.5s var(--ease);
+  }
+
+  .card:hover .care__icon {
+    border-radius: 44% 56% 58% 42% / 56% 44% 56% 44%;
+  }
+
+  .care__name {
+    font-size: var(--t-xl);
+  }
+
+  .care__desc {
+    font-size: var(--t-sm);
+  }
+
+  /* ── Specialty chips ───────────────────────────────────────────────── */
+
+  .focus {
+    margin-top: var(--s-6);
+    padding: var(--s-5);
+    background: var(--c-beige);
+    border-radius: var(--r-xl);
+  }
+
+  .focus__label {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-sage-deep);
+    margin-bottom: var(--s-4);
+  }
+
+  :lang(zh) .focus__label {
+    letter-spacing: 0.06em;
+  }
+
+  .focus__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .focus__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--c-paper);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-pill);
+    font-size: var(--t-sm);
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  .focus__chip :global(svg) {
+    color: var(--c-sage-deep);
+    flex-shrink: 0;
+  }
+
+  .services__cta {
+    margin-top: var(--s-6);
+  }
+</style>

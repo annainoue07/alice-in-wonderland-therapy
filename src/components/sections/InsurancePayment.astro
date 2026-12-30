@@ -1,0 +1,260 @@
+---
+/**
+ * Insurance routed by scheduling platform. Shared by the Home and Contact
+ * pages — Contact renders it on a lighter background via the `background` prop.
+ */
+import { site, isTodo } from '../../config/site';
+import { useTranslations, type Lang } from '../../i18n/utils';
+import Fill from '../Fill.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+  lang: Lang;
+  background?: 'beige' | 'cream';
+  /** Hide the eyebrow/heading block when the page already provides one. */
+  showHeading?: boolean;
+}
+
+const { lang, background = 'beige', showHeading = true } = Astro.props;
+const t = useTranslations(lang);
+
+const emailReady = !isTodo(site.contact.email);
+const mailto = emailReady ? `mailto:${site.contact.email}` : undefined;
+---
+
+<section
+  class:list={['section', { 'section--beige': background === 'beige' }]}
+  aria-labelledby="insurance-heading"
+>
+  <div class="wrap">
+    {
+      showHeading && (
+        <div class="section-head reveal">
+          <p class="eyebrow">{t('insurance.eyebrow')}</p>
+          <h2 id="insurance-heading">{t('insurance.heading')}</h2>
+          <p class="lede">{t('insurance.lede')}</p>
+        </div>
+      )
+    }
+
+    <ul class="grid grid--3 platforms">
+      {
+        site.booking.map((platform, index) => {
+          const linkReady = !isTodo(platform.url) && platform.url !== '';
+          return (
+            <li
+              class:list={['card platform', { 'platform--pay': platform.isPrivatePay }, 'reveal']}
+              style={`transition-delay:${Math.min(index, 4) * 70}ms`}
+            >
+              <h3 class="platform__name">
+                {platform.isPrivatePay ? t('insurance.privatePayHeading') : platform.name}
+              </h3>
+
+              {platform.isPrivatePay ? (
+                <dl class="rates">
+                  <div class="rates__row">
+                    <dt>{t('insurance.rateIndividual')}</dt>
+                    <dd>{site.privatePay.individual}</dd>
+                  </div>
+                  <div class="rates__row">
+                    <dt>{t('insurance.rateCouples')}</dt>
+                    <dd>{site.privatePay.couples}</dd>
+                  </div>
+                  {site.privatePay.slidingScaleAvailable && (
+                    <div class="rates__row">
+                      <dt>{t('insurance.slidingScale')}</dt>
+                      <dd>{t('insurance.slidingScaleBody')}</dd>
+                    </div>
+                  )}
+                </dl>
+              ) : (
+                <>
+                  <p class="platform__label">{t('insurance.acceptedVia')}</p>
+                  <ul class="insurers">
+                    {platform.insurers.map((insurer) => (
+                      <li class="insurers__item">
+                        <Icon name="check" size={15} />
+                        {insurer}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+
+              <div class="platform__action">
+                {platform.isPrivatePay ? (
+                  mailto ? (
+                    <a href={mailto} class="btn btn--earth btn--block">
+                      {t('insurance.contactDirect')}
+                      <Icon name="mail" size={16} />
+                    </a>
+                  ) : (
+                    <span class="btn btn--block platform__pending" aria-disabled="true">
+                      <Fill value={site.contact.email} todoTitle={t('common.todoTitle')} />
+                    </span>
+                  )
+                ) : linkReady ? (
+                  <a
+                    href={platform.url}
+                    class="btn btn--primary btn--block"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t('insurance.bookOn')} {platform.name}
+                    <Icon name="external" size={16} />
+                    <span class="visually-hidden">{t('common.externalLink')}</span>
+                  </a>
+                ) : (
+                  <span class="btn btn--block platform__pending" aria-disabled="true">
+                    <Fill value={platform.url} todoTitle={t('common.todoTitle')} />
+                  </span>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+
+    <!-- Guidance for visitors who do not know which plan they have. -->
+    <div class="unsure reveal">
+      <div class="unsure__text">
+        <h3>{t('insurance.unsureHeading')}</h3>
+        <p>{t('insurance.unsureBody')}</p>
+      </div>
+      {
+        mailto ? (
+          <a href={mailto} class="btn btn--secondary">
+            {t('insurance.unsureCta')}
+            <Icon name="mail" size={16} />
+          </a>
+        ) : (
+          <span class="btn platform__pending" aria-disabled="true">
+            <Fill value={site.contact.email} todoTitle={t('common.todoTitle')} />
+          </span>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .platforms {
+    align-items: stretch;
+  }
+
+  .platform {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-6) var(--s-5) var(--s-5);
+  }
+
+  /* Private pay reads as the alternative route, so it gets a warmer ground. */
+  .platform--pay {
+    background: var(--c-sage-soft);
+    border-color: color-mix(in srgb, var(--c-sage-deep) 22%, transparent);
+  }
+
+  .platform__name {
+    font-size: var(--t-xl);
+  }
+
+  .platform__label {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--c-ink-soft);
+  }
+
+  :lang(zh) .platform__label {
+    letter-spacing: 0.05em;
+  }
+
+  .insurers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    font-size: var(--t-sm);
+  }
+
+  .insurers__item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-2);
+    color: var(--c-ink);
+  }
+
+  .insurers__item :global(svg) {
+    color: var(--c-sage-deep);
+    flex-shrink: 0;
+    margin-top: 0.3em;
+  }
+
+  /* ── Private pay rates ─────────────────────────────────────────────── */
+
+  .rates {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    font-size: var(--t-sm);
+  }
+
+  .rates__row dt {
+    font-weight: 700;
+    color: var(--c-ink);
+  }
+
+  .rates__row dd {
+    margin: 0;
+  }
+
+  /* ── Action buttons ────────────────────────────────────────────────── */
+
+  .platform__action {
+    margin-top: auto;
+    padding-top: var(--s-5);
+  }
+
+  .platform__pending {
+    background: var(--c-beige);
+    border: 1.5px dashed var(--c-border);
+    color: var(--c-ink-soft);
+    cursor: not-allowed;
+    font-weight: 500;
+  }
+
+  .platform__pending:hover {
+    transform: none;
+  }
+
+  /* ── Coverage help ─────────────────────────────────────────────────── */
+
+  .unsure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    margin-top: var(--s-6);
+    padding: var(--s-6);
+    background: var(--c-paper);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-xl);
+  }
+
+  .unsure__text {
+    flex: 1 1 32ch;
+  }
+
+  .unsure h3 {
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-2);
+  }
+
+  .unsure p {
+    font-size: var(--t-sm);
+    max-width: 62ch;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import CareTypes from '../../components/sections/CareTypes.astro';
+import Specialties from '../../components/sections/Specialties.astro';
+import Methods from '../../components/sections/Methods.astro';
+import Faq from '../../components/sections/Faq.astro';
+import InsurancePayment from '../../components/sections/InsurancePayment.astro';
+import ClosingCTA from '../../components/sections/ClosingCTA.astro';
+import { useTranslations } from '../../i18n/utils';
+
+const lang = 'en' as const;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('meta.services.title')}
+  description={t('meta.services.description')}
+>
+  <PageHeader
+    eyebrow={t('servicesPage.eyebrow')}
+    heading={t('servicesPage.heading')}
+    lede={t('servicesPage.lede')}
+  />
+  <CareTypes lang={lang} />
+  <Specialties lang={lang} />
+  <Methods lang={lang} />
+  <Faq lang={lang} />
+  <InsurancePayment lang={lang} background="beige" />
+  <ClosingCTA lang={lang} />
+</BaseLayout>

@@ -1,0 +1,153 @@
+---
+import { localizePath, useTranslations, type Lang } from '../../i18n/utils';
+import Icon from '../Icon.astro';
+import PortraitFrame from '../PortraitFrame.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="hero">
+  <!-- Soft organic shapes in the background, purely decorative. -->
+  <div class="hero__blobs" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+  </div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__text reveal">
+      <p class="eyebrow">{t('hero.eyebrow')}</p>
+
+      <h1 class="hero__heading">{t('hero.heading')}</h1>
+
+      <p class="lede hero__intro">{t('hero.intro')}</p>
+
+      <p class="hero__voice">{t('hero.voice')}</p>
+
+      <div class="hero__actions">
+        <a href={localizePath(lang, '/contact')} class="btn btn--primary">
+          {t('hero.ctaPrimary')}
+          <Icon name="arrow" size={18} />
+        </a>
+        <a href={localizePath(lang, '/about')} class="btn btn--secondary">
+          {t('hero.ctaSecondary')}
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__media reveal">
+      <PortraitFrame lang={lang} priority />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(170deg, var(--c-beige) 0%, var(--c-cream) 62%);
+    padding-block: clamp(3rem, 2rem + 6vw, 6rem) clamp(3.5rem, 2rem + 7vw, 7rem);
+  }
+
+  /* ── Decorative blobs ──────────────────────────────────────────────── */
+
+  .hero__blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .blob {
+    position: absolute;
+    display: block;
+    filter: blur(2px);
+    opacity: 0.4;
+  }
+
+  .blob--1 {
+    width: 28rem;
+    height: 28rem;
+    top: -10rem;
+    right: -8rem;
+    background: var(--c-sage-soft);
+    border-radius: 58% 42% 38% 62% / 46% 54% 46% 54%;
+    animation: drift 26s ease-in-out infinite;
+  }
+
+  .blob--2 {
+    width: 20rem;
+    height: 20rem;
+    bottom: -9rem;
+    left: -7rem;
+    background: var(--c-beige-deep);
+    border-radius: 44% 56% 62% 38% / 56% 40% 60% 44%;
+    animation: drift 32s ease-in-out infinite reverse;
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(-1.5rem, 1.75rem, 0) rotate(8deg);
+    }
+  }
+
+  /* ── Layout ────────────────────────────────────────────────────────── */
+
+  .hero__inner {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 1rem + 6vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__heading {
+    margin-top: var(--s-1);
+  }
+
+  .hero__intro {
+    margin-top: var(--s-5);
+  }
+
+  .hero__voice {
+    margin-top: var(--s-4);
+    font-size: var(--t-sm);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  /* ── Portrait ──────────────────────────────────────────────────────── */
+
+  .hero__media {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 25rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blob {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 880px) {
+    .hero__inner {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+
+    .hero__media {
+      justify-self: end;
+    }
+  }
+</style>
