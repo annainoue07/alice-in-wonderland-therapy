@@ -10,8 +10,11 @@ anyone working in this repo, human or agent. Read it before making changes.
 `main` is the production branch. A push to `main` deploys to the live site at
 the custom domain, where prospective therapy clients will see it.
 
-**Never commit to `main`. Never push to `main`. Never merge to `main` without
-explicit written approval from the repository owner.**
+**Never commit to `main`. Never push to `main`. Never merge a pull request.**
+
+Changes reach `main` one way only: through a pull request that the repository
+owner merges themselves. Claude opens and updates pull requests; clicking Merge
+belongs to the owner, always.
 
 Every change starts on its own branch:
 
@@ -56,17 +59,37 @@ routing broke — investigate before pushing.
 
 ```
  branch push ──► Cloudflare preview build ──► preview URL
-                                                   │
-                                      owner reviews and approves
-                                                   │
-                                          merge to main ──► production
+      │                                            │
+      └─────────► pull request ◄───────────────────┘
+                       │
+              owner reviews the preview
+                       │
+              owner clicks Merge ──► main ──► production
 ```
 
 1. Push the branch: `git push -u origin <branch>`
 2. Wait for the Cloudflare preview deployment to finish.
-3. **Share the preview URL with the owner** and say what to look at.
-4. **Wait for explicit approval.** Silence is not approval.
-5. Only then merge to `main`.
+3. Open a pull request and post the preview URL in it.
+4. **Tell the owner the preview URL** and say what to look at.
+5. **Wait for explicit approval.** Silence is not approval.
+6. **The owner merges the pull request. Claude never merges.**
+
+### Why a pull request, when the preview does not need one
+
+Cloudflare builds every non-production branch on push, so a preview appears
+with or without a pull request (see section 4). The pull request exists for a
+different reason.
+
+Merging locally would mean:
+
+```bash
+git checkout main && git merge <branch> && git push origin main
+```
+
+— a direct push to `main`, which rule 1 forbids. Merging through GitHub keeps
+the merge server-side, so a feature branch stays the only thing Claude ever
+pushes. It also records the diff, the preview link and the approval somewhere
+auditable, rather than leaving approval in a chat log.
 
 **Never merge or deploy unapproved changes to production.** If a preview build
 fails, fix it on the same branch and push again — never bypass it by merging.
@@ -125,6 +148,31 @@ Three things in that file are load-bearing:
   original — the deploy reports success while the live site never updates.
 
 `dist/` stays in `.gitignore`. Cloudflare builds it; it is never committed.
+
+### How previews are triggered
+
+Workers Builds watches the repository's branches directly. **Pull requests are
+not the trigger** — the branch push is:
+
+| Push to | Pipeline | Command | Result |
+| --- | --- | --- | --- |
+| `main` | Production | `npx wrangler deploy` | the live site |
+| any other branch | Previews Base | `npx wrangler preview` | a preview URL |
+
+The preview hostname is built from the branch name, with `/` replaced by `-`:
+
+```
+branch:  chore/deployment-workflow-docs
+URL:     chore-deployment-workflow-docs-alice-in-wonderland-therapy
+             .alice-therapy.workers.dev
+```
+
+Production is `alice-in-wonderland-therapy.alice-therapy.workers.dev`.
+
+⚠️ Preview URLs are **public** — "anyone with this URL can visit", no login.
+While the site carries placeholder credentials and an unreviewed Chinese
+translation, consider putting Cloudflare Access in front of previews
+(Settings → Domains & Routes → Enable Access on the preview URL).
 
 ### Preview URLs must stay enabled
 
