@@ -10,11 +10,11 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const blocks: Array<{ icon: 'growth' | 'conversation' | 'check' | 'couples' | 'globe'; headingKey: UIKey; bodyKey: UIKey }> = [
+const blocks: Array<{ icon: 'growth' | 'conversation' | 'check' | 'culture' | 'globe'; headingKey: UIKey; bodyKey: UIKey }> = [
   { icon: 'growth', headingKey: 'about.approachHeading', bodyKey: 'about.approachBody' },
   { icon: 'conversation', headingKey: 'about.firstSessionHeading', bodyKey: 'about.firstSessionBody' },
   { icon: 'check', headingKey: 'about.strengthsHeading', bodyKey: 'about.strengthsBody' },
-  { icon: 'couples', headingKey: 'about.idealHeading', bodyKey: 'about.idealBody' },
+  { icon: 'culture', headingKey: 'about.idealHeading', bodyKey: 'about.idealBody' },
   { icon: 'globe', headingKey: 'about.languagesHeading', bodyKey: 'about.languagesBody' },
 ];
 ---

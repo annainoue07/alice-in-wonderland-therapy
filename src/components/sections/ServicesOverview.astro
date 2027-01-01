@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const careIcons = { individual: 'conversation', couples: 'couples' } as const;
+const careIcons = { individual: 'conversation' } as const;
 ---
 
 <section class="section" aria-labelledby="services-heading">

@@ -90,7 +90,7 @@ export const site = {
     },
   ],
 
-  careTypes: ['individual', 'couples'] as const,
+  careTypes: ['individual'] as const,
   agesServed: 'adults',
 
   specialties: <Specialty[]>[
@@ -150,7 +150,6 @@ export const site = {
 
   privatePay: {
     individual: '$160 per session',
-    couples: '$200 per session',
     slidingScaleAvailable: true,
   },
 

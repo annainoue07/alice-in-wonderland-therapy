@@ -56,10 +56,6 @@ const mailto = emailReady ? `mailto:${site.contact.email}` : undefined;
                     <dt>{t('insurance.rateIndividual')}</dt>
                     <dd>{site.privatePay.individual}</dd>
                   </div>
-                  <div class="rates__row">
-                    <dt>{t('insurance.rateCouples')}</dt>
-                    <dd>{site.privatePay.couples}</dd>
-                  </div>
                   {site.privatePay.slidingScaleAvailable && (
                     <div class="rates__row">
                       <dt>{t('insurance.slidingScale')}</dt>
