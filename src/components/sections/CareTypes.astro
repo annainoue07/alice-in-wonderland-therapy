@@ -1,7 +1,6 @@
 ---
 import { site } from '../../config/site';
 import { useTranslations, type Lang, type UIKey } from '../../i18n/utils';
-import Fill from '../Fill.astro';
 import Icon from '../Icon.astro';
 
 interface Props {
@@ -41,9 +40,7 @@ const careIcons = { individual: 'conversation' } as const;
       </div>
       <div class="facts__item">
         <dt>{t('servicesPage.formatHeading')}</dt>
-        <dd>
-          <Fill value={site.contact.sessionFormat} todoTitle={t('common.todoTitle')} />
-        </dd>
+        <dd>{t('servicesPage.formatBody')}</dd>
       </div>
       <div class="facts__item">
         <dt>{t('credentials.languages')}</dt>

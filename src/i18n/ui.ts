@@ -176,6 +176,7 @@ export const ui = {
     'servicesPage.agesHeading': 'Ages served',
     'servicesPage.agesBody': 'Adults',
     'servicesPage.formatHeading': 'Session format',
+    'servicesPage.formatBody': 'Online and in-person',
     'servicesPage.methodsHeading': 'Therapy methods',
     'servicesPage.methodsLede':
       'Evidence-based approaches I draw from, always tailored to your individual needs and experiences.',
@@ -231,7 +232,6 @@ export const ui = {
     'contactPage.locationLabel': 'Location',
     'contactPage.statesLabel': 'Licensed to practise in',
     'contactPage.formatLabel': 'Session format',
-    'contactPage.consultHeading': 'Consultation availability',
     'contactPage.generalHeading': 'General enquiries',
     'contactPage.generalBody':
       'For questions about availability, insurance or fees, email or call and I will get back to you.',
@@ -403,6 +403,7 @@ export const ui = {
     'servicesPage.agesHeading': '服务年龄',
     'servicesPage.agesBody': '成人',
     'servicesPage.formatHeading': '咨询形式',
+    'servicesPage.formatBody': '线上与面对面',
     'servicesPage.methodsHeading': '咨询方法',
     'servicesPage.methodsLede':
       '我所运用的具实证基础的取向，并始终依照你个人的需要与经验来调整。',
@@ -455,7 +456,6 @@ export const ui = {
     'contactPage.locationLabel': '地点',
     'contactPage.statesLabel': '执业州别',
     'contactPage.formatLabel': '咨询形式',
-    'contactPage.consultHeading': '可预约时间',
     'contactPage.generalHeading': '一般咨询',
     'contactPage.generalBody':
       '若想了解可预约时间、保险或费用等问题，欢迎来信或来电，我会尽快回复你。',
