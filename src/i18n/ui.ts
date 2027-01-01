@@ -173,7 +173,6 @@ export const ui = {
     'servicesPage.specialtiesHeading': 'Areas of focus',
     'servicesPage.specialtiesLede':
       'The areas I work in most often. The first three are my primary specialties.',
-    'servicesPage.topSpecialty': 'Top specialty',
     'servicesPage.agesHeading': 'Ages served',
     'servicesPage.agesBody': 'Adults',
     'servicesPage.formatHeading': 'Session format',
@@ -401,7 +400,6 @@ export const ui = {
     'servicesPage.careTypesHeading': '咨询形式',
     'servicesPage.specialtiesHeading': '主要议题',
     'servicesPage.specialtiesLede': '我最常陪伴的议题领域，前三项是我的主要专长。',
-    'servicesPage.topSpecialty': '主要专长',
     'servicesPage.agesHeading': '服务年龄',
     'servicesPage.agesBody': '成人',
     'servicesPage.formatHeading': '咨询形式',
