@@ -116,25 +116,6 @@ const mailto = emailReady ? `mailto:${site.contact.email}` : undefined;
       }
     </ul>
 
-    <!-- Guidance for visitors who do not know which plan they have. -->
-    <div class="unsure reveal">
-      <div class="unsure__text">
-        <h3>{t('insurance.unsureHeading')}</h3>
-        <p>{t('insurance.unsureBody')}</p>
-      </div>
-      {
-        mailto ? (
-          <a href={mailto} class="btn btn--secondary">
-            {t('insurance.unsureCta')}
-            <Icon name="mail" size={16} />
-          </a>
-        ) : (
-          <span class="btn platform__pending" aria-disabled="true">
-            <Fill value={site.contact.email} todoTitle={t('common.todoTitle')} />
-          </span>
-        )
-      }
-    </div>
   </div>
 </section>
 
@@ -229,32 +210,4 @@ const mailto = emailReady ? `mailto:${site.contact.email}` : undefined;
     transform: none;
   }
 
-  /* ── Coverage help ─────────────────────────────────────────────────── */
-
-  .unsure {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-5);
-    margin-top: var(--s-6);
-    padding: var(--s-6);
-    background: var(--c-paper);
-    border: 1px solid var(--c-border);
-    border-radius: var(--r-xl);
-  }
-
-  .unsure__text {
-    flex: 1 1 32ch;
-  }
-
-  .unsure h3 {
-    font-size: var(--t-xl);
-    margin-bottom: var(--s-2);
-  }
-
-  .unsure p {
-    font-size: var(--t-sm);
-    max-width: 62ch;
-  }
 </style>

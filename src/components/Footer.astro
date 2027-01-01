@@ -27,7 +27,6 @@ const visibleNav = navItems.filter((item) => !item.gated || site.blogEnabled);
 const crisisText = t('footer.crisisBody', {
   emergency: site.crisis.emergency,
   lifeline: site.crisis.lifeline,
-  textline: site.crisis.crisisTextLine,
 });
 ---
 
@@ -38,11 +37,6 @@ const crisisText = t('footer.crisisBody', {
       <strong class="crisis__title">{t('footer.crisisHeading')}</strong>
       <p class="crisis__body">
         {crisisText}
-        <a href={site.crisis.lifelineUrl} rel="noopener noreferrer" target="_blank">
-          988lifeline.org
-          <Icon name="external" size={14} class="inline-icon" />
-          <span class="visually-hidden">{t('common.externalLink')}</span>
-        </a>
       </p>
     </div>
   </div>

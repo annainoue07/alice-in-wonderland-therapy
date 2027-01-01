@@ -88,9 +88,6 @@ export const ui = {
     'specialty.anxiety.name': 'Anxiety',
     'specialty.anxiety.desc':
       'For the worry that will not switch off, and the overwhelm that makes ordinary things feel heavy.',
-    'specialty.womens.name': 'Women’s Issues',
-    'specialty.womens.desc':
-      'Identity, expectation, boundaries and the particular pressures women carry at different stages of life.',
     'specialty.trauma.name': 'Trauma',
     'specialty.trauma.desc':
       'A safe, compassionate space for healing from experiences that still shape how you see yourself.',
@@ -120,10 +117,6 @@ export const ui = {
     'insurance.rateCouples': 'Couples sessions',
     'insurance.slidingScale': 'Sliding scale',
     'insurance.slidingScaleBody': 'Available for eligible clients. Please inquire for details.',
-    'insurance.unsureHeading': 'Not sure which plan you have?',
-    'insurance.unsureBody':
-      'That is very common, and you do not need to work it out alone. Get in touch with your insurer’s name and I will point you to the right place to book.',
-    'insurance.unsureCta': 'Ask about coverage',
 
     // ── Credentials ─────────────────────────────────────────────────────────
     'credentials.eyebrow': 'Credentials',
@@ -140,9 +133,9 @@ export const ui = {
     'credentials.verifyNote': 'Licensure can be independently confirmed through these directories.',
 
     // ── Closing CTA ─────────────────────────────────────────────────────────
-    'cta.heading': 'You do not have to have the words ready.',
+    'cta.heading': 'You don’t have to have the words figured out.',
     'cta.body':
-      'Many people arrive unsure how to begin, and that is a perfectly good place to start from. When you are ready, I would be glad to hear from you.',
+      'It’s okay to start wherever you are. I’d be glad to hear from you whenever you’re ready.',
     'cta.primary': 'Schedule a Consultation',
     'cta.secondary': 'Contact',
 
@@ -260,7 +253,7 @@ export const ui = {
     'footer.directoryHeading': 'Professional directories',
     'footer.crisisHeading': 'In a crisis',
     'footer.crisisBody':
-      'This website is not for emergencies. If you or someone else is in immediate danger, call {emergency}. For mental-health crisis support, call or text the Suicide & Crisis Lifeline on {lifeline}, or {textline}.',
+      'This website is not for emergencies. If you or someone else is in immediate danger, call {emergency}. For mental-health crisis support, call or text the Suicide & Crisis Lifeline on {lifeline}.',
     'footer.privacy': 'Privacy policy',
     'footer.copyright': '© {year} Alice Zhang Therapy. All rights reserved.',
     'footer.disclaimer':
@@ -337,9 +330,6 @@ export const ui = {
     // ── Specialties ─────────────────────────────────────────────────────────
     'specialty.anxiety.name': '焦虑',
     'specialty.anxiety.desc': '为那些停不下来的担忧，以及让日常变得沉重的不知所措。',
-    'specialty.womens.name': '女性议题',
-    'specialty.womens.desc':
-      '身份认同、外界期待、人际界限，以及女性在不同人生阶段所承担的特有压力。',
     'specialty.trauma.name': '创伤',
     'specialty.trauma.desc': '一个安全而充满同理的空间，陪你疗愈那些仍在影响你如何看待自己的经历。',
     'specialty.ptsd.name': '创伤后压力症 (PTSD)',
@@ -365,10 +355,6 @@ export const ui = {
     'insurance.rateCouples': '伴侣咨询',
     'insurance.slidingScale': '浮动收费',
     'insurance.slidingScaleBody': '符合条件的来访者可申请，详情请来信咨询。',
-    'insurance.unsureHeading': '不确定自己的保险方案？',
-    'insurance.unsureBody':
-      '这很常见，你不需要自己弄清楚。来信告诉我你的保险公司名称，我会告诉你应该从哪里预约。',
-    'insurance.unsureCta': '咨询保险事宜',
 
     // ── Credentials ─────────────────────────────────────────────────────────
     'credentials.eyebrow': '专业资历',
@@ -385,9 +371,9 @@ export const ui = {
     'credentials.verifyNote': '执照资格可通过以下专业目录独立查证。',
 
     // ── Closing CTA ─────────────────────────────────────────────────────────
-    'cta.heading': '你不需要事先准备好该说什么。',
+    'cta.heading': '你不需要把想说的话都想清楚。',
     'cta.body':
-      '许多人前来时都不知该如何开口，而那正是一个很好的起点。当你准备好了，我很期待收到你的消息。',
+      '从你此刻所在的地方开始就好。当你准备好了，我很期待收到你的消息。',
     'cta.primary': '预约咨询',
     'cta.secondary': '联系方式',
 
@@ -499,7 +485,7 @@ export const ui = {
     'footer.directoryHeading': '专业目录',
     'footer.crisisHeading': '紧急情况',
     'footer.crisisBody':
-      '本网站不适用于紧急情况。如果你或他人正处于立即的危险中，请拨打 {emergency}。如需心理危机支援，请拨打或发短信至自杀与危机生命线 {lifeline}，或{textline}。',
+      '本网站不适用于紧急情况。如果你或他人正处于立即的危险中，请拨打 {emergency}。如需心理危机支援，请拨打或发短信至自杀与危机生命线 {lifeline}。',
     'footer.privacy': '隐私政策',
     'footer.copyright': '© {year} Alice Zhang 心理咨询。保留所有权利。',
     'footer.disclaimer': '本网站信息仅供一般参考，不能替代专业的诊断或治疗。',
