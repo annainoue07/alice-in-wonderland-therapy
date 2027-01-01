@@ -31,13 +31,13 @@ export const ui = {
     // ── Meta ────────────────────────────────────────────────────────────────
     'meta.home.title': 'Alice Zhang Therapy | Therapist in Irvine, California',
     'meta.home.description':
-      'Warm, collaborative therapy for individuals and couples in Irvine, California. Anxiety, trauma, relationships and life transitions — in English and Mandarin.',
+      'Warm, collaborative therapy for adults in Irvine, California. Anxiety, trauma, relationships and life transitions — in English and Mandarin.',
     'meta.about.title': 'About Alice | Alice Zhang Therapy',
     'meta.about.description':
-      'Meet Alice Zhang, a therapist in Irvine, California working with individuals and couples. Her background, approach and what to expect from a first session.',
+      'Meet Alice Zhang, a therapist in Irvine, California working with adults. Her background, approach and what to expect from a first session.',
     'meta.services.title': 'Services | Alice Zhang Therapy',
     'meta.services.description':
-      'Individual and couples therapy for anxiety, trauma, PTSD, women’s issues, depression and life transitions. CBT, EMDR, EFT, Gottman Method and attachment-based approaches.',
+      'Individual therapy for anxiety, trauma, PTSD, depression, stress and life transitions. CBT, EMDR, EFT, Gottman Method and attachment-based approaches.',
     'meta.contact.title': 'Contact & Scheduling | Alice Zhang Therapy',
     'meta.contact.description':
       'Find your insurance and book with Alice Zhang through Headway, Rula or Grow Therapy, or arrange private pay sessions directly.',
@@ -59,7 +59,7 @@ export const ui = {
     'hero.heading': 'A Space to Feel Heard.',
     // Adapted from Alice’s own writing.
     'hero.intro':
-      'I’m Alice Zhang, a therapist working with individuals and couples through anxiety, trauma, relationship difficulties and life transitions. Sessions are available in English and Mandarin.',
+      'I’m Alice Zhang, a therapist working with adults through anxiety, trauma, relationship difficulties and life transitions. Sessions are available in English and Mandarin.',
     'hero.voice':
       'Starting therapy can feel vulnerable, and I want you to feel comfortable being yourself in our work together.',
     'hero.ctaPrimary': 'Get Started',
@@ -72,7 +72,7 @@ export const ui = {
     'services.eyebrow': 'How I can help',
     'services.heading': 'Therapy shaped around what you are carrying',
     'services.lede':
-      'I work with adults, one to one and as couples. Every person arrives with their own history and their own pace.',
+      'I work with adults, one to one. Every person arrives with their own history and their own pace.',
     'services.cta': 'Explore Services',
     'services.focusLabel': 'Areas of focus',
 
@@ -80,17 +80,11 @@ export const ui = {
     'careType.individual.name': 'Individual Therapy',
     'careType.individual.desc':
       'One to one work on anxiety, trauma, self-doubt and the patterns that keep repeating — at a pace that feels right for you.',
-    'careType.couples.name': 'Couples Therapy',
-    'careType.couples.desc':
-      'A steady space for couples who feel stuck in painful cycles and long for closeness, drawing on the Gottman Method.',
 
     // ── Specialties ─────────────────────────────────────────────────────────
     'specialty.anxiety.name': 'Anxiety',
     'specialty.anxiety.desc':
       'For the worry that will not switch off, and the overwhelm that makes ordinary things feel heavy.',
-    'specialty.womens.name': 'Women’s Issues',
-    'specialty.womens.desc':
-      'Identity, expectation, boundaries and the particular pressures women carry at different stages of life.',
     'specialty.trauma.name': 'Trauma',
     'specialty.trauma.desc':
       'A safe, compassionate space for healing from experiences that still shape how you see yourself.',
@@ -117,13 +111,8 @@ export const ui = {
     'insurance.contactDirect': 'Contact Alice Directly',
     'insurance.privatePayHeading': 'Private Pay / Other Insurance',
     'insurance.rateIndividual': 'Individual sessions',
-    'insurance.rateCouples': 'Couples sessions',
     'insurance.slidingScale': 'Sliding scale',
     'insurance.slidingScaleBody': 'Available for eligible clients. Please inquire for details.',
-    'insurance.unsureHeading': 'Not sure which plan you have?',
-    'insurance.unsureBody':
-      'That is very common, and you do not need to work it out alone. Get in touch with your insurer’s name and I will point you to the right place to book.',
-    'insurance.unsureCta': 'Ask about coverage',
 
     // ── Credentials ─────────────────────────────────────────────────────────
     'credentials.eyebrow': 'Credentials',
@@ -140,9 +129,9 @@ export const ui = {
     'credentials.verifyNote': 'Licensure can be independently confirmed through these directories.',
 
     // ── Closing CTA ─────────────────────────────────────────────────────────
-    'cta.heading': 'You do not have to have the words ready.',
+    'cta.heading': 'You don’t have to have the words figured out.',
     'cta.body':
-      'Many people arrive unsure how to begin, and that is a perfectly good place to start from. When you are ready, I would be glad to hear from you.',
+      'It’s okay to start wherever you are. I’d be glad to hear from you whenever you’re ready.',
     'cta.primary': 'Schedule a Consultation',
     'cta.secondary': 'Contact',
 
@@ -153,7 +142,7 @@ export const ui = {
     'about.intro':
       'Hi! If you’re here, you might be wondering whether therapy, and whether I could be a good fit.',
     'about.p1':
-      'I work with individuals and couples who feel weighed down by past experiences and notice certain patterns keep repeating — often in relationships, or in how they relate to themselves. Many people come to therapy feeling overwhelmed or disconnected, and wondering why change feels so hard even when they’re trying their best.',
+      'I work with adults who feel weighed down by past experiences and notice certain patterns keep repeating — often in relationships, or in how they relate to themselves. Many people come to therapy feeling overwhelmed or disconnected, and wondering why change feels so hard even when they’re trying their best.',
     'about.quote':
       'We take things one step at a time, gently exploring what’s beneath the surface while staying grounded in what feels most supportive for you.',
     'about.p2':
@@ -169,7 +158,7 @@ export const ui = {
       'I approach therapy with an open heart, drawing from a range of techniques such as CBT, EMDR, EFT, Gottman therapy and Attachment Theory — all through a lens that centers on what’s best for you. My aim is to partner with you as you work through the challenges, providing support as you move forward on your path to healing and growth.',
     'about.idealHeading': 'Who I work with',
     'about.idealBody':
-      'The pain of past experiences can stay with us, shaping how we see ourselves and how we relate to the people we love. I offer a safe, compassionate space for individuals healing from trauma and for couples who feel stuck in painful cycles and long for closeness. I also support clients navigating anxiety, depression, life transitions, and other challenges that make life feel heavy.',
+      'The pain of past experiences can stay with us, shaping how we see ourselves and how we relate to the people we love. I offer a safe, compassionate space for people healing from trauma. I also support clients navigating anxiety, depression, life transitions, and other challenges that make life feel heavy.',
     'about.languagesHeading': 'Therapy in English and Mandarin',
     'about.languagesBody':
       'I also provide therapy in both English and Mandarin. My hope is that therapy can be a place where you feel safe enough to be honest, understood without judgment, and supported as you work through what has brought you here.',
@@ -179,11 +168,11 @@ export const ui = {
     'servicesPage.eyebrow': 'Services',
     'servicesPage.heading': 'How we might work together',
     'servicesPage.lede':
-      'Individual and couples therapy for adults, drawing on evidence-based methods and tailored to what you bring.',
+      'Individual therapy for adults, drawing on evidence-based methods and tailored to what you bring.',
     'servicesPage.careTypesHeading': 'Types of care',
     'servicesPage.specialtiesHeading': 'Areas of focus',
     'servicesPage.specialtiesLede':
-      'The areas I work in most often. The first four are my primary specialties.',
+      'The areas I work in most often. The first three are my primary specialties.',
     'servicesPage.topSpecialty': 'Top specialty',
     'servicesPage.agesHeading': 'Ages served',
     'servicesPage.agesBody': 'Adults',
@@ -204,7 +193,7 @@ export const ui = {
       'Eye Movement Desensitization and Reprocessing — a structured approach to processing traumatic memories so they carry less charge.',
     'method.gottman.name': 'Gottman Method',
     'method.gottman.desc':
-      'Research-based couples work on communication, conflict and rebuilding friendship and trust.',
+      'Research-based work on communication, conflict and rebuilding friendship and trust.',
     'method.attachment.name': 'Attachment-Based Therapy',
     'method.attachment.desc':
       'Understanding how early relationships shaped the way you connect now, and what it takes to feel secure.',
@@ -227,13 +216,10 @@ export const ui = {
       'I accept Aetna, Anthem Blue Cross, Carelon Behavioral Health and Cigna through Headway; Kaiser Permanente Southern California and Optum through Rula; and Kaiser Permanente Northern California through Grow Therapy. Each plan books on its own platform — see the Contact page.',
     'faq.cost.q': 'What if I don’t have insurance, or you don’t take mine?',
     'faq.cost.a':
-      'Private pay sessions are $160 for individuals and $200 for couples. A sliding scale is available for eligible clients — please inquire for details.',
+      'Private pay sessions are $160 per session. A sliding scale is available for eligible clients — please inquire for details.',
     'faq.pace.q': 'How long does therapy take?',
     'faq.pace.a':
       'There is no set answer, and no pace you are expected to keep. We take things one step at a time, and decide together on a rhythm that works for you.',
-    'faq.couples.q': 'Do you work with couples as well as individuals?',
-    'faq.couples.a':
-      'Yes. I work with adults one to one and with couples, including couples who feel stuck in painful cycles and want to find their way back to closeness.',
 
     // ── Contact page ────────────────────────────────────────────────────────
     'contactPage.eyebrow': 'Contact & scheduling',
@@ -260,7 +246,7 @@ export const ui = {
     'footer.directoryHeading': 'Professional directories',
     'footer.crisisHeading': 'In a crisis',
     'footer.crisisBody':
-      'This website is not for emergencies. If you or someone else is in immediate danger, call {emergency}. For mental-health crisis support, call or text the Suicide & Crisis Lifeline on {lifeline}, or {textline}.',
+      'This website is not for emergencies. If you or someone else is in immediate danger, call {emergency}. For mental-health crisis support, call or text the Suicide & Crisis Lifeline on {lifeline}.',
     'footer.privacy': 'Privacy policy',
     'footer.copyright': '© {year} Alice Zhang Therapy. All rights reserved.',
     'footer.disclaimer':
@@ -284,13 +270,13 @@ export const ui = {
     // ── Meta ────────────────────────────────────────────────────────────────
     'meta.home.title': 'Alice Zhang 心理咨询 | 加州尔湾心理咨询师',
     'meta.home.description':
-      '为加州尔湾的成人与伴侣提供温暖、协作的心理咨询。焦虑、创伤、关系困扰与人生转变——提供中文与英文咨询。',
+      '为加州尔湾的成人提供温暖、协作的心理咨询。焦虑、创伤、关系困扰与人生转变——提供中文与英文咨询。',
     'meta.about.title': '关于 Alice | Alice Zhang 心理咨询',
     'meta.about.description':
-      '认识 Alice Zhang——一位在加州尔湾执业的心理咨询师，服务于个人与伴侣。了解她的背景、咨询取向，以及第一次会谈会是什么样子。',
+      '认识 Alice Zhang——一位在加州尔湾执业的心理咨询师，服务于成人。了解她的背景、咨询取向，以及第一次会谈会是什么样子。',
     'meta.services.title': '服务项目 | Alice Zhang 心理咨询',
     'meta.services.description':
-      '针对焦虑、创伤、PTSD、女性议题、抑郁与人生转变的个人与伴侣咨询。运用 CBT、EMDR、EFT、Gottman 取向与依恋取向。',
+      '针对焦虑、创伤、PTSD、抑郁、压力与人生转变的个人咨询。运用 CBT、EMDR、EFT、Gottman 取向与依恋取向。',
     'meta.contact.title': '联系与预约 | Alice Zhang 心理咨询',
     'meta.contact.description':
       '查找你的保险方案，通过 Headway、Rula 或 Grow Therapy 预约 Alice Zhang，或直接联系安排自费咨询。',
@@ -311,7 +297,7 @@ export const ui = {
     'hero.eyebrow': '心理咨询师 · 加州尔湾',
     'hero.heading': '一个被听见的空间。',
     'hero.intro':
-      '我是 Alice Zhang，一位心理咨询师，陪伴个人与伴侣走过焦虑、创伤、关系困扰与人生转变。咨询可以用中文或英文进行。',
+      '我是 Alice Zhang，一位心理咨询师，陪伴成人走过焦虑、创伤、关系困扰与人生转变。咨询可以用中文或英文进行。',
     'hero.voice': '开始咨询需要勇气。我希望在我们的工作里，你可以自在地做自己。',
     'hero.ctaPrimary': '开始咨询',
     'hero.ctaSecondary': '了解更多',
@@ -322,7 +308,7 @@ export const ui = {
     // ── Services overview (Home) ────────────────────────────────────────────
     'services.eyebrow': '我能提供的帮助',
     'services.heading': '依照你所承载的，来安排咨询的方向',
-    'services.lede': '我为成人提供一对一与伴侣咨询。每个人带着各自的经历前来，节奏也各不相同。',
+    'services.lede': '我为成人提供一对一咨询。每个人带着各自的经历前来，节奏也各不相同。',
     'services.cta': '查看全部服务',
     'services.focusLabel': '主要议题',
 
@@ -330,16 +316,10 @@ export const ui = {
     'careType.individual.name': '个人咨询',
     'careType.individual.desc':
       '一对一地处理焦虑、创伤、自我怀疑，以及那些一再重复的模式——以适合你的节奏进行。',
-    'careType.couples.name': '伴侣咨询',
-    'careType.couples.desc':
-      '为困在痛苦循环中、渴望重新靠近彼此的伴侣，提供一个稳定的空间，运用 Gottman 取向。',
 
     // ── Specialties ─────────────────────────────────────────────────────────
     'specialty.anxiety.name': '焦虑',
     'specialty.anxiety.desc': '为那些停不下来的担忧，以及让日常变得沉重的不知所措。',
-    'specialty.womens.name': '女性议题',
-    'specialty.womens.desc':
-      '身份认同、外界期待、人际界限，以及女性在不同人生阶段所承担的特有压力。',
     'specialty.trauma.name': '创伤',
     'specialty.trauma.desc': '一个安全而充满同理的空间，陪你疗愈那些仍在影响你如何看待自己的经历。',
     'specialty.ptsd.name': '创伤后压力症 (PTSD)',
@@ -362,13 +342,8 @@ export const ui = {
     'insurance.contactDirect': '直接联系 Alice',
     'insurance.privatePayHeading': '自费 / 其他保险',
     'insurance.rateIndividual': '个人咨询',
-    'insurance.rateCouples': '伴侣咨询',
     'insurance.slidingScale': '浮动收费',
     'insurance.slidingScaleBody': '符合条件的来访者可申请，详情请来信咨询。',
-    'insurance.unsureHeading': '不确定自己的保险方案？',
-    'insurance.unsureBody':
-      '这很常见，你不需要自己弄清楚。来信告诉我你的保险公司名称，我会告诉你应该从哪里预约。',
-    'insurance.unsureCta': '咨询保险事宜',
 
     // ── Credentials ─────────────────────────────────────────────────────────
     'credentials.eyebrow': '专业资历',
@@ -385,9 +360,9 @@ export const ui = {
     'credentials.verifyNote': '执照资格可通过以下专业目录独立查证。',
 
     // ── Closing CTA ─────────────────────────────────────────────────────────
-    'cta.heading': '你不需要事先准备好该说什么。',
+    'cta.heading': '你不需要把想说的话都想清楚。',
     'cta.body':
-      '许多人前来时都不知该如何开口，而那正是一个很好的起点。当你准备好了，我很期待收到你的消息。',
+      '从你此刻所在的地方开始就好。当你准备好了，我很期待收到你的消息。',
     'cta.primary': '预约咨询',
     'cta.secondary': '联系方式',
 
@@ -396,7 +371,7 @@ export const ui = {
     'about.heading': '很高兴认识你！',
     'about.intro': '你好！如果你来到这里，也许你正在想：咨询是否适合我？而我，是否会是合适的人？',
     'about.p1':
-      '我陪伴那些被过往经历压着前行的个人与伴侣——他们常会发现某些模式一再重复，出现在亲密关系里，或出现在他们对待自己的方式中。许多人来到咨询室时感到不知所措或与人疏离，也困惑于为什么明明已经很努力，改变却依然如此艰难。',
+      '我陪伴那些被过往经历压着前行的成人——他们常会发现某些模式一再重复，出现在亲密关系里，或出现在他们对待自己的方式中。许多人来到咨询室时感到不知所措或与人疏离，也困惑于为什么明明已经很努力，改变却依然如此艰难。',
     'about.quote': '我们一步一步来，温和地探看表面之下的东西，同时始终以你觉得最被支持的方式为准。',
     'about.p2':
       '在咨询中，我提供一个温暖而充满同理的空间——你不需要表现，不需要把一切都想明白，也不需要配合任何特定的进度。我相信，疗愈始于你感到足够安全、可以做自己，并且被支持到不必独自承担一切。',
@@ -411,7 +386,7 @@ export const ui = {
       '我以开放的心进入咨询，运用 CBT、EMDR、EFT、Gottman 取向与依恋理论等多种方法——而所有这些，都透过「什么对你最好」这个视角来使用。我希望能与你并肩，陪你穿过眼前的困难，在疗愈与成长的路上给你支持。',
     'about.idealHeading': '我服务的对象',
     'about.idealBody':
-      '过往经历带来的痛，会留在我们身上，形塑我们如何看待自己，也形塑我们如何对待所爱的人。我为正在从创伤中疗愈的个人，以及困在痛苦循环、渴望重新靠近彼此的伴侣，提供一个安全而充满同理的空间。我也陪伴正在经历焦虑、抑郁、人生转变，以及其他让生活变得沉重的来访者。',
+      '过往经历带来的痛，会留在我们身上，形塑我们如何看待自己，也形塑我们如何对待所爱的人。我为正在从创伤中疗愈的人，提供一个安全而充满同理的空间。我也陪伴正在经历焦虑、抑郁、人生转变，以及其他让生活变得沉重的来访者。',
     'about.languagesHeading': '中文与英文咨询',
     'about.languagesBody':
       '我同时提供中文与英文的心理咨询。我希望咨询可以成为一个地方：在这里你感到足够安全而能够诚实，被理解而不被评判，并在梳理那些带你前来的事情时，始终有人支持。',
@@ -422,10 +397,10 @@ export const ui = {
     'servicesPage.eyebrow': '服务项目',
     'servicesPage.heading': '我们可以如何一起工作',
     'servicesPage.lede':
-      '为成人提供个人与伴侣咨询，运用具实证基础的方法，并依照你带来的议题调整。',
+      '为成人提供个人咨询，运用具实证基础的方法，并依照你带来的议题调整。',
     'servicesPage.careTypesHeading': '咨询形式',
     'servicesPage.specialtiesHeading': '主要议题',
-    'servicesPage.specialtiesLede': '我最常陪伴的议题领域，前四项是我的主要专长。',
+    'servicesPage.specialtiesLede': '我最常陪伴的议题领域，前三项是我的主要专长。',
     'servicesPage.topSpecialty': '主要专长',
     'servicesPage.agesHeading': '服务年龄',
     'servicesPage.agesBody': '成人',
@@ -445,7 +420,7 @@ export const ui = {
     'method.emdr.desc':
       '一种有结构的取向，用以处理创伤记忆，让这些记忆不再带着那么强的冲击。',
     'method.gottman.name': 'Gottman 取向',
-    'method.gottman.desc': '以研究为基础的伴侣工作，处理沟通、冲突，并重建友谊与信任。',
+    'method.gottman.desc': '以研究为基础的工作方式，处理沟通、冲突，并重建友谊与信任。',
     'method.attachment.name': '依恋取向治疗',
     'method.attachment.desc':
       '理解早年关系如何形塑你此刻与人连结的方式，以及什么能让你感到安全。',
@@ -466,13 +441,10 @@ export const ui = {
       '我通过 Headway 接受 Aetna、Anthem Blue Cross、Carelon Behavioral Health 与 Cigna；通过 Rula 接受 Kaiser Permanente 南加州与 Optum；通过 Grow Therapy 接受 Kaiser Permanente 北加州。每种保险在各自的平台上预约，详见「联系与预约」页面。',
     'faq.cost.q': '如果我没有保险，或你不接受我的保险呢？',
     'faq.cost.a':
-      '自费咨询费用为个人每次 $160、伴侣每次 $200。符合条件的来访者可申请浮动收费，详情请来信咨询。',
+      '自费咨询费用为每次 $160。符合条件的来访者可申请浮动收费，详情请来信咨询。',
     'faq.pace.q': '咨询需要进行多久？',
     'faq.pace.a':
       '这没有固定答案，也没有你必须跟上的进度。我们一步一步来，一起找到适合你的节奏。',
-    'faq.couples.q': '你同时接个人与伴侣吗？',
-    'faq.couples.a':
-      '是的。我为成人提供一对一咨询，也接伴侣——包括那些困在痛苦循环中、希望重新找回亲近感的伴侣。',
 
     // ── Contact page ────────────────────────────────────────────────────────
     'contactPage.eyebrow': '联系与预约',
@@ -499,7 +471,7 @@ export const ui = {
     'footer.directoryHeading': '专业目录',
     'footer.crisisHeading': '紧急情况',
     'footer.crisisBody':
-      '本网站不适用于紧急情况。如果你或他人正处于立即的危险中，请拨打 {emergency}。如需心理危机支援，请拨打或发短信至自杀与危机生命线 {lifeline}，或{textline}。',
+      '本网站不适用于紧急情况。如果你或他人正处于立即的危险中，请拨打 {emergency}。如需心理危机支援，请拨打或发短信至自杀与危机生命线 {lifeline}。',
     'footer.privacy': '隐私政策',
     'footer.copyright': '© {year} Alice Zhang 心理咨询。保留所有权利。',
     'footer.disclaimer': '本网站信息仅供一般参考，不能替代专业的诊断或治疗。',

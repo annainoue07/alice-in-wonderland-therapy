@@ -30,7 +30,6 @@ const t = useTranslations(lang);
                 </span>
               )}
             </h3>
-            <p class="method__desc">{t(`method.${method.id}.desc` as UIKey)}</p>
           </li>
         ))
       }
@@ -78,10 +77,6 @@ const t = useTranslations(lang);
     letter-spacing: 0.06em;
   }
 
-  .method__desc {
-    font-size: var(--t-sm);
-    max-width: 68ch;
-  }
 
   @media (min-width: 760px) {
     .methods {

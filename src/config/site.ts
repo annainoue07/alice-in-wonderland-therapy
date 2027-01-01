@@ -70,11 +70,11 @@ export const site = {
 
   credentials: {
     licenseType: 'LMFT (Licensed Marriage/Family Therapist)',
-    licenseNumber: '[TODO: LMFT licence number]',
+    licenseNumber: '157015',
     licenseState: 'California',
     yearsInPractice: '5 years',
     education: ['MS (Master of Science), California State University, San Bernardino'],
-    languages: ['English', '中文(Chinese)'],
+    languages: ['English', '中文(Mandarin)'],
     affiliations: ['[TODO: professional affiliations, if any]'],
   },
 
@@ -90,12 +90,11 @@ export const site = {
     },
   ],
 
-  careTypes: ['individual', 'couples'] as const,
+  careTypes: ['individual'] as const,
   agesServed: 'adults',
 
   specialties: <Specialty[]>[
     { id: 'anxiety', icon: 'anxiety', top: true },
-    { id: 'womens', icon: 'women', top: true },
     { id: 'trauma', icon: 'trauma', top: true },
     { id: 'ptsd', icon: 'trauma', top: true },
     { id: 'depression', icon: 'depression' },
@@ -151,7 +150,6 @@ export const site = {
 
   privatePay: {
     individual: '$160 per session',
-    couples: '$200 per session',
     slidingScaleAvailable: true,
   },
 

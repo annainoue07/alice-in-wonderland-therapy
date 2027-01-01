@@ -29,7 +29,6 @@ const t = useTranslations(lang);
               <Icon name={specialty.icon} size={24} />
             </span>
             <h3 class="spec__name">{t(`specialty.${specialty.id}.name` as UIKey)}</h3>
-            <p class="spec__desc">{t(`specialty.${specialty.id}.desc` as UIKey)}</p>
           </li>
         ))
       }
@@ -81,7 +80,4 @@ const t = useTranslations(lang);
     padding-inline-end: 5.5rem;
   }
 
-  .spec__desc {
-    font-size: var(--t-sm);
-  }
 </style>
