@@ -1,0 +1,26 @@
+{
+  // Assets-only Worker: this site is static Astro output. There is no Worker
+  // script, so there is deliberately no "main" key — adding one makes the
+  // deploy fail looking for code that does not exist.
+  //
+  // See AGENTS.md section 4 before changing anything here.
+
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Must exactly match the existing Worker in the Cloudflare dashboard.
+  // A different name creates a second Worker and leaves the custom domain
+  // pointing at the original.
+  "name": "alice-in-wonderland-therapy",
+
+  "compatibility_date": "2026-12-31",
+
+  // `npm run build` writes the static site here.
+  "assets": {
+    "directory": "./dist"
+  },
+
+  // Required by `npx wrangler preview`, which is the preview-branch deploy
+  // command. The block is intentionally empty — preview Workers inherit the
+  // settings above.
+  "previews": {}
+}

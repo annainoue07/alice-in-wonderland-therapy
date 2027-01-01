@@ -1,22 +1,204 @@
-## Development
+# Repository instructions
 
-When starting the dev server, use background mode:
+Alice Zhang Therapy — a bilingual static Astro site. This file is binding for
+anyone working in this repo, human or agent. Read it before making changes.
+
+---
+
+## 1. Branching — never work on `main`
+
+`main` is the production branch. A push to `main` deploys to the live site at
+the custom domain, where prospective therapy clients will see it.
+
+**Never commit to `main`. Never push to `main`. Never merge to `main` without
+explicit written approval from the repository owner.**
+
+Every change starts on its own branch:
+
+```bash
+git checkout main
+git pull
+git checkout -b <type>/<short-description>
+```
+
+Use a descriptive name so the branch explains itself in the Cloudflare
+dashboard and in the preview URL:
+
+| Prefix | Use for | Example |
+| --- | --- | --- |
+| `feat/` | New pages, sections, features | `feat/blog-page` |
+| `fix/` | Bug fixes | `fix/mobile-nav-overflow` |
+| `content/` | Copy, translations, real facts replacing placeholders | `content/add-license-number` |
+| `chore/` | Config, tooling, docs, dependencies | `chore/deployment-workflow-docs` |
+| `design/` | Visual changes | `design/hero-spacing` |
+
+One logical change per branch. A branch mixing a content update with a config
+change is harder to review and harder to roll back.
+
+---
+
+## 2. Before every push
+
+All three must pass. Do not push a branch that fails any of them.
+
+```bash
+npm run check       # TypeScript + Astro diagnostics — must be 0 errors
+npm run build       # must complete; note the page count
+npm run check:todo  # review what is still placeholder
+```
+
+`npm run build` should report **10 pages**. A sudden change in that number means
+routing broke — investigate before pushing.
+
+---
+
+## 3. Deployment and preview flow
 
 ```
-astro dev --background
+ branch push ──► Cloudflare preview build ──► preview URL
+                                                   │
+                                      owner reviews and approves
+                                                   │
+                                          merge to main ──► production
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+1. Push the branch: `git push -u origin <branch>`
+2. Wait for the Cloudflare preview deployment to finish.
+3. **Share the preview URL with the owner** and say what to look at.
+4. **Wait for explicit approval.** Silence is not approval.
+5. Only then merge to `main`.
 
-## Documentation
+**Never merge or deploy unapproved changes to production.** If a preview build
+fails, fix it on the same branch and push again — never bypass it by merging.
 
-Full documentation: https://docs.astro.build
+### Reviewing a preview
 
-Consult these guides before working on related tasks:
+Check both languages and both widths before asking for approval:
 
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+```
+/en/  /en/about  /en/services  /en/contact
+/zh/  /zh/about  /zh/services  /zh/contact
+```
+
+Confirm the language switcher keeps you on the same page, and that no
+`[TODO: ...]` placeholder has been presented as a real fact.
+
+---
+
+## 4. Cloudflare configuration
+
+This repo deploys on **Cloudflare Workers Builds** (not Pages), connected to
+`annainoue07/alice-in-wonderland-therapy`. Each build runs two steps: a build
+command, then a deploy command that invokes Wrangler.
+
+| | Production | Preview branches |
+| --- | --- | --- |
+| Build command | `npm run build` | `npm run build` |
+| Deploy command | `npx wrangler deploy` | `npx wrangler preview` |
+| Root directory | `/` | `/` |
+
+Production branch is `main`. Builds for preview branches are enabled.
+
+### Why `wrangler.jsonc` is required
+
+The site is static Astro. `npm run build` emits plain HTML, CSS and images into
+`dist/` with no server runtime and no adapter — so this is an **assets-only
+Worker**: it serves files and runs no code.
+
+`wrangler.jsonc` is what tells Wrangler that. Without it the build succeeds and
+the deploy step fails with:
+
+```
+✘ [ERROR] Missing entry-point to Worker script or to assets directory
+```
+
+That error means Wrangler found no configuration, not that the build broke.
+
+Three things in that file are load-bearing:
+
+- **No `main` key.** Adding one makes Wrangler look for a Worker script that
+  does not exist here, and the deploy fails.
+- **`previews: {}` must be present**, even though it is empty. `wrangler
+  preview` refuses to run without it.
+- **`name` must exactly match the existing Worker.** A different name silently
+  creates a *second* Worker, deploys there, and leaves the custom domain on the
+  original — the deploy reports success while the live site never updates.
+
+`dist/` stays in `.gitignore`. Cloudflare builds it; it is never committed.
+
+### Preview URLs must stay enabled
+
+Settings → Builds → **Previews Base** has a separate *Preview URLs* switch, and
+it is independent of "Builds for Preview branches". With builds on but URLs off,
+preview branches build successfully and produce **no URL to look at** — the
+review step in section 3 becomes impossible. If previews stop producing links,
+check this switch before debugging anything in the repo.
+
+### Never change without approval
+
+- The custom domain and DNS
+- The production branch setting
+- The Worker or Pages project name
+- `site` in `astro.config.mjs` — it drives canonical URLs, hreflang and the
+  sitemap, and changing it affects SEO on the live site
+
+---
+
+## 5. Package manager
+
+This repo uses **npm**, and `package-lock.json` is committed. Do not add
+`pnpm-lock.yaml` or `yarn.lock` — two lockfiles let the CI build resolve
+different dependency versions than local, which produces bugs that cannot be
+reproduced on a developer machine.
+
+---
+
+## 6. Content integrity
+
+This is a healthcare site. These rules are not stylistic.
+
+- **Never invent a professional fact.** Credentials, licence numbers, insurance
+  coverage, rates, services and contact details come from Alice, or they stay as
+  `[TODO: ...]` placeholders. A plausible guess is worse than a visible blank.
+- Facts live in `src/config/site.ts`. Strings live in `src/i18n/ui.ts`. Do not
+  hardcode either into components.
+- Every English string needs its Chinese counterpart in the same commit. The
+  parity check at the bottom of `src/i18n/ui.ts` enforces this at compile time.
+- **No contact form.** Clinical and intake details go to the secure booking
+  platforms, never through this site.
+- `CONFIRM`-flagged content is real but came from conflicting sources. It needs
+  Alice's sign-off before launch, not a developer's judgement.
+
+See `docs/update-prompt.md` for the full working spec.
+
+---
+
+## 7. Development
+
+```bash
+npm run dev     # http://localhost:4321
+```
+
+Astro's dev server runs in the background: manage it with `astro dev stop`,
+`astro dev status` and `astro dev logs`.
+
+### Project layout
+
+```
+src/
+  config/site.ts        Facts: contact, credentials, insurance, booking
+  i18n/ui.ts            Every visible string, English + Chinese
+  i18n/utils.ts         Locale detection, path helpers, hreflang
+  styles/global.css     Design tokens
+  layouts/              BaseLayout
+  components/           Shared components; sections/ holds page sections
+  pages/en/ pages/zh/   Routes, one folder per locale
+```
+
+### Astro documentation
+
+- [Routing and dynamic routes](https://docs.astro.build/en/guides/routing/)
+- [Components](https://docs.astro.build/en/basics/astro-components/)
+- [Content collections](https://docs.astro.build/en/guides/content-collections/)
+- [Styling](https://docs.astro.build/en/guides/styling/)
+- [Internationalization](https://docs.astro.build/en/guides/internationalization/)
