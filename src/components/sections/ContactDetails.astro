@@ -50,14 +50,7 @@ const emailReady = !isTodo(site.contact.email);
 
         <div class="rows__row">
           <dt><Icon name="conversation" size={18} /> {t('contactPage.formatLabel')}</dt>
-          <dd><Fill value={site.contact.sessionFormat} todoTitle={t('common.todoTitle')} /></dd>
-        </div>
-
-        <div class="rows__row">
-          <dt><Icon name="globe" size={18} /> {t('contactPage.consultHeading')}</dt>
-          <dd>
-            <Fill value={site.contact.consultationNote} todoTitle={t('common.todoTitle')} />
-          </dd>
+          <dd>{t('servicesPage.formatBody')}</dd>
         </div>
       </dl>
     </div>

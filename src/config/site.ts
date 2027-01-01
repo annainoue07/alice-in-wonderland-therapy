@@ -59,17 +59,15 @@ export const site = {
   credentialAbbrev: 'LMFT',
 
   contact: {
-    email: '[TODO: professional email address]',
+    email: 'alicezhang.lmft@gmail.com',
     phone: '(949) 264-2108',
     phoneHref: 'tel:+19492642108',
     location: 'Irvine, CA 92612',
     statesServed: 'California',
-    consultationNote: '[TODO: consultation length and availability]',
-    sessionFormat: '[TODO: online, in-person, or both]',
   },
 
   credentials: {
-    licenseType: 'LMFT (Licensed Marriage/Family Therapist)',
+    licenseType: 'LMFT (Licensed Marriage and Family Therapist)',
     licenseNumber: '157015',
     licenseState: 'California',
     yearsInPractice: '5 years',
@@ -130,13 +128,13 @@ export const site = {
     {
       id: 'rula',
       name: 'Rula',
-      url: '[TODO: Rula booking URL]',
+      url: 'https://www.rula.com/',
       insurers: ['Kaiser Permanente Southern California', 'Optum'],
     },
     {
       id: 'grow',
       name: 'Grow Therapy',
-      url: '[TODO: Grow Therapy booking URL]',
+      url: 'https://growtherapy.com/',
       insurers: ['Kaiser Permanente Northern California'],
     },
     {
