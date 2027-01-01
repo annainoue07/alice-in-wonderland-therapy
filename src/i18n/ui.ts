@@ -172,7 +172,7 @@ export const ui = {
     'servicesPage.careTypesHeading': 'Types of care',
     'servicesPage.specialtiesHeading': 'Areas of focus',
     'servicesPage.specialtiesLede':
-      'The areas I work in most often. The first four are my primary specialties.',
+      'The areas I work in most often. The first three are my primary specialties.',
     'servicesPage.topSpecialty': 'Top specialty',
     'servicesPage.agesHeading': 'Ages served',
     'servicesPage.agesBody': 'Adults',
@@ -400,7 +400,7 @@ export const ui = {
       '为成人提供个人咨询，运用具实证基础的方法，并依照你带来的议题调整。',
     'servicesPage.careTypesHeading': '咨询形式',
     'servicesPage.specialtiesHeading': '主要议题',
-    'servicesPage.specialtiesLede': '我最常陪伴的议题领域，前四项是我的主要专长。',
+    'servicesPage.specialtiesLede': '我最常陪伴的议题领域，前三项是我的主要专长。',
     'servicesPage.topSpecialty': '主要专长',
     'servicesPage.agesHeading': '服务年龄',
     'servicesPage.agesBody': '成人',
