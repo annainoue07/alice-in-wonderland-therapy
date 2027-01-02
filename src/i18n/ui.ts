@@ -29,6 +29,8 @@ export const htmlLang: Record<Lang, string> = {
 export const ui = {
   en: {
     // ── Meta ────────────────────────────────────────────────────────────────
+    'meta.ogImageAlt':
+      'Alice Zhang, Licensed Marriage and Family Therapist in Irvine, California',
     'meta.home.title': 'Alice Zhang Therapy | Therapist in Irvine, California',
     'meta.home.description':
       'Warm, collaborative therapy for adults in Irvine, California. Anxiety, trauma, relationships and life transitions — in English and Mandarin.',
@@ -267,6 +269,8 @@ export const ui = {
 
   zh: {
     // ── Meta ────────────────────────────────────────────────────────────────
+    'meta.ogImageAlt':
+      'Alice Zhang，加州尔湾持照婚姻与家庭治疗师',
     'meta.home.title': 'Alice Zhang 心理咨询 | 加州尔湾心理咨询师',
     'meta.home.description':
       '为加州尔湾的成人提供温暖、协作的心理咨询。焦虑、创伤、关系困扰与人生转变——提供中文与英文咨询。',

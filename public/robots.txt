@@ -1,0 +1,10 @@
+# Alice Zhang Therapy
+# The privacy stub is noindex in its own markup; it is listed here too so
+# crawlers that ignore meta robots still skip it.
+
+User-agent: *
+Allow: /
+Disallow: /en/privacy
+Disallow: /zh/privacy
+
+Sitemap: https://alicezhangtherapy.com/sitemap-index.xml
