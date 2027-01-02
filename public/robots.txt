@@ -1,10 +1,15 @@
 # Alice Zhang Therapy
-# The privacy stub is noindex in its own markup; it is listed here too so
-# crawlers that ignore meta robots still skip it.
+
+# The privacy stub is kept out of search two ways: <meta name="robots"
+# content="noindex, nofollow"> in its own markup, and a filter in
+# astro.config.mjs that keeps it out of the sitemap.
+#
+# It is deliberately NOT disallowed here. robots.txt controls crawling, not
+# indexing: disallowing the page would stop Google fetching it, and Google
+# can only honour the noindex if it can read it. A disallowed URL can still
+# be listed as a bare link. Allowing the crawl is what keeps it out.
 
 User-agent: *
 Allow: /
-Disallow: /en/privacy
-Disallow: /zh/privacy
 
 Sitemap: https://alicezhangtherapy.com/sitemap-index.xml
