@@ -151,6 +151,31 @@ export const site = {
     slidingScaleAvailable: true,
   },
 
+  /**
+   * Structured data for the local-business card Google can show in search.
+   *
+   * Street address and opening hours have to come from Alice. An invented
+   * address or set of hours would be far worse than showing none: people act
+   * on them. Until she supplies them, BaseLayout omits both from the markup
+   * rather than publishing a guess. Many therapists deliberately keep a
+   * practice address private, so leaving streetAddress as a placeholder is a
+   * legitimate permanent choice, not an oversight.
+   */
+  seo: {
+    streetAddress: '[TODO: street address, or leave as-is to keep it private]',
+    addressLocality: 'Irvine',
+    addressRegion: 'CA',
+    postalCode: '92612',
+    addressCountry: 'US',
+    /** Example: [{ days: ['Monday', 'Wednesday'], opens: '09:00', closes: '17:00' }] */
+    openingHours: [] as ReadonlyArray<{
+      readonly days: readonly string[];
+      readonly opens: string;
+      readonly closes: string;
+    }>,
+    priceRange: '$160',
+  },
+
   /** US national crisis resources — publicly published, not practice-specific. */
   crisis: {
     lifeline: '988',

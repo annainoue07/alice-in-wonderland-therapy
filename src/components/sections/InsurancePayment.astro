@@ -28,12 +28,20 @@ const mailto = emailReady ? `mailto:${site.contact.email}` : undefined;
 >
   <div class="wrap">
     {
-      showHeading && (
+      showHeading ? (
         <div class="section-head reveal">
           <p class="eyebrow">{t('insurance.eyebrow')}</p>
           <h2 id="insurance-heading">{t('insurance.heading')}</h2>
           <p class="lede">{t('insurance.lede')}</p>
         </div>
+      ) : (
+        /* The page supplies its own visible heading, but this section still
+         * needs a real h2. Without one the outline jumps straight from the
+         * page h1 to the h3 platform cards, and the aria-labelledby above
+         * points at an element that does not exist. */
+        <h2 id="insurance-heading" class="visually-hidden">
+          {t('insurance.heading')}
+        </h2>
       )
     }
 

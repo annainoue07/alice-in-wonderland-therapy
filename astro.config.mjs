@@ -4,7 +4,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // [TODO: confirm production domain before launch — used for canonical URLs + sitemap]
+  // Drives canonical URLs, hreflang and the sitemap. Do not change without
+  // the owner's approval (AGENTS.md section 4).
   site: 'https://alicezhangtherapy.com',
 
   i18n: {
@@ -23,6 +24,9 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      // The privacy stub is noindex, so listing it here would send Google
+      // two contradictory signals about the same URL.
+      filter: (page) => !/\/(en|zh)\/privacy\/?$/.test(page),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en-US', zh: 'zh-Hans' },
